@@ -1183,11 +1183,16 @@ a:hover {
   background: #04070d;
 }
 
-#stego-canvas {
+.stego-img {
   display: block;
-  width: 260px;
-  height: 110px;
+  width: 240px;
+  height: auto;
   image-rendering: pixelated;
+}
+
+.is-disabled {
+  pointer-events: none;
+  opacity: 0.55;
 }
 
 .ctf-victory {

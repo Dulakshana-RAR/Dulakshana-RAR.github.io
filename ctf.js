@@ -1,7 +1,6 @@
 (() => {
-  const STAGE_1_ANSWER = "D_ENCRYPTER";
-  const STAGE_2_KEY = "KEY-42-RGB";
-  const FINAL_FLAG = "FLAG{D_RAR_CYPHER_2026}";
+  const STAGE_2_ANSWER = "D_ENCRYPTER_SOLVED";
+  const FINAL_FLAG = "FLAG{D_RAR_IMG_CTF}";
 
   const progressBadge = document.getElementById("ctf-progress-badge");
   const stepIndicators = [
@@ -33,46 +32,17 @@
     });
   }
 
-  // --- Stage 1: Cipher Recon ---
-  const stage1Form = document.getElementById("stage-1-form");
-  const stage1Input = document.getElementById("stage-1-input");
-  const stage1Feedback = document.getElementById("stage-1-feedback");
-  const stage1Status = document.getElementById("stage-1-status");
-  const stage2Card = document.getElementById("stage-2");
-  const stage2Status = document.getElementById("stage-2-status");
-
-  if (stage1Form) {
-    stage1Form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const guess = stage1Input.value.trim().toUpperCase();
-      if (guess === STAGE_1_ANSWER) {
-        stage1Feedback.textContent =
-          "Verified! Stage 2 (Binary Circuit Grid) is now unlocked.";
-        stage1Feedback.dataset.state = "success";
-        stage1Status.textContent = "Solved";
-        stage1Status.classList.add("active-badge");
-        stage1Input.disabled = true;
-        stage1Form.querySelector('button[type="submit"]').disabled = true;
-        unlockStage2();
-      } else {
-        stage1Feedback.textContent =
-          "Not quite. Inspect the page source and trace the repository clue.";
-        stage1Feedback.dataset.state = "error";
-      }
-    });
-  }
-
-  // --- Stage 2: 4x4 Binary Circuit Grid ---
+  // --- Stage 1 (Icebreaker): 4x4 Binary Circuit Grid ---
   const gridEl = document.getElementById("circuit-grid");
   const nodesOnlineEl = document.getElementById("nodes-online");
   const movesEl = document.getElementById("circuit-moves");
   const resetBtn = document.getElementById("circuit-reset");
-  const stage2Feedback = document.getElementById("stage-2-feedback");
+  const stage1Status = document.getElementById("stage-1-status");
+  const stage1Feedback = document.getElementById("stage-1-feedback");
 
   let gridState = Array(16).fill(true);
   let moves = 0;
-  let stage2Unlocked = false;
-  let stage2Solved = false;
+  let stage1Solved = false;
 
   function applyToggle(arr, index) {
     const row = Math.floor(index / 4);
@@ -113,7 +83,7 @@
         `Row ${row} Column ${col}: ${isOn ? "Online" : "Offline"}`
       );
       cell.textContent = isOn ? "1" : "0";
-      cell.disabled = !stage2Unlocked || stage2Solved;
+      cell.disabled = stage1Solved;
       cell.addEventListener("click", () => handleNodeClick(idx));
       gridEl.appendChild(cell);
     });
@@ -123,35 +93,27 @@
   }
 
   function handleNodeClick(idx) {
-    if (!stage2Unlocked || stage2Solved) return;
+    if (stage1Solved) return;
     applyToggle(gridState, idx);
     moves += 1;
     renderGrid();
 
     if (gridState.every(Boolean)) {
-      stage2Solved = true;
-      stage2Status.textContent = "Solved";
-      stage2Status.classList.add("active-badge");
-      stage2Feedback.textContent = `Circuit aligned! Decryption Key generated: ${STAGE_2_KEY}`;
-      stage2Feedback.dataset.state = "success";
+      stage1Solved = true;
+      stage1Status.textContent = "Solved";
+      stage1Status.classList.add("active-badge");
+      if (resetBtn) resetBtn.disabled = true;
+      stage1Feedback.textContent =
+        "Circuit aligned! Stage 2 (D_encrypter) is now unlocked.";
+      stage1Feedback.dataset.state = "success";
       renderGrid();
-      unlockStage3();
+      unlockStage2();
     }
-  }
-
-  function unlockStage2() {
-    stage2Unlocked = true;
-    stage2Card.classList.remove("is-locked");
-    stage2Status.textContent = "Active";
-    resetBtn.disabled = false;
-    setStepState(2);
-    renderGrid();
-    stage2Card.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
-      if (stage2Unlocked && !stage2Solved) {
+      if (!stage1Solved) {
         initGridState();
       }
     });
@@ -159,14 +121,48 @@
 
   initGridState();
 
-  // --- Stage 3: ImageCypher Pixel Steganography ---
+  // --- Stage 2: D_encrypter ---
+  const stage2Card = document.getElementById("stage-2");
+  const stage2Status = document.getElementById("stage-2-status");
+  const stage2Form = document.getElementById("stage-2-form");
+  const stage2Input = document.getElementById("stage-2-input");
+  const stage2SubmitBtn = document.getElementById("stage-2-submit-btn");
+  const stage2Feedback = document.getElementById("stage-2-feedback");
+
+  function unlockStage2() {
+    stage2Card.classList.remove("is-locked");
+    stage2Status.textContent = "Active";
+    stage2Input.disabled = false;
+    stage2SubmitBtn.disabled = false;
+    setStepState(2);
+    stage2Card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  if (stage2Form) {
+    stage2Form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const guess = stage2Input.value.trim().toUpperCase();
+      if (guess === STAGE_2_ANSWER) {
+        stage2Feedback.textContent =
+          "Verified! Stage 3 (ImageCypher) is now unlocked.";
+        stage2Feedback.dataset.state = "success";
+        stage2Status.textContent = "Solved";
+        stage2Status.classList.add("active-badge");
+        stage2Input.disabled = true;
+        stage2SubmitBtn.disabled = true;
+        unlockStage3();
+      } else {
+        stage2Feedback.textContent =
+          "Incorrect plaintext. Decrypt the ciphertext using D_encrypter.";
+        stage2Feedback.dataset.state = "error";
+      }
+    });
+  }
+
+  // --- Stage 3: ImageCypher ---
   const stage3Card = document.getElementById("stage-3");
   const stage3Status = document.getElementById("stage-3-status");
-  const canvas = document.getElementById("stego-canvas");
-  const channelButtons = document.querySelectorAll(".channel-btn");
-  const keyForm = document.getElementById("stage-3-key-form");
-  const keyInput = document.getElementById("stage-3-key");
-  const decryptBtn = document.getElementById("stage-3-decrypt-btn");
+  const downloadBtn = document.getElementById("download-payload-btn");
   const flagForm = document.getElementById("stage-3-flag-form");
   const flagInput = document.getElementById("stage-3-flag");
   const submitFlagBtn = document.getElementById("stage-3-submit-btn");
@@ -174,97 +170,17 @@
   const victoryCard = document.getElementById("ctf-victory");
   const playAgainBtn = document.getElementById("ctf-play-again");
 
-  let currentChannel = "composite";
-  let keyApplied = false;
-
-  function drawStegoCanvas() {
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const { width, height } = canvas;
-
-    // Base dark-blue tech noise / matrix
-    ctx.fillStyle = "#060d1c";
-    ctx.fillRect(0, 0, width, height);
-
-    for (let y = 0; y < height; y += 6) {
-      for (let x = 0; x < width; x += 6) {
-        const pulse = ((x * 13 + y * 7) % 55) + 18;
-        if (currentChannel === "red") {
-          ctx.fillStyle = `rgb(${pulse + 35}, 12, 18)`;
-        } else if (currentChannel === "green") {
-          ctx.fillStyle = `rgb(10, ${pulse + 45}, 24)`;
-        } else if (currentChannel === "blue-lsb") {
-          ctx.fillStyle = keyApplied ? "#030b1a" : `rgb(8, 28, ${pulse + 65})`;
-        } else {
-          ctx.fillStyle = `rgb(10, ${20 + (pulse % 20)}, ${pulse + 48})`;
-        }
-        ctx.fillRect(x, y, 5, 5);
-      }
-    }
-
-    if (currentChannel === "blue-lsb" && keyApplied) {
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = "600 16px 'JetBrains Mono', monospace";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("LSB_DECODED:", width / 2, height / 2 - 14);
-      ctx.fillStyle = "#e6f1ff";
-      ctx.fillText(FINAL_FLAG, width / 2, height / 2 + 12);
-    } else if (currentChannel === "blue-lsb" && !keyApplied) {
-      ctx.fillStyle = "#7dd3fc";
-      ctx.font = "600 13px 'JetBrains Mono', monospace";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("LOCKED: APPLY STAGE 2 KEY", width / 2, height / 2);
-    } else {
-      ctx.fillStyle = "rgba(125, 211, 252, 0.25)";
-      ctx.font = "500 11px 'JetBrains Mono', monospace";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("IMAGECYPHER_RAW_STREAM", width / 2, height / 2);
-    }
-  }
-
   function unlockStage3() {
     stage3Card.classList.remove("is-locked");
     stage3Status.textContent = "Active";
-    channelButtons.forEach((btn) => {
-      btn.disabled = false;
-    });
-    keyInput.disabled = false;
-    decryptBtn.disabled = false;
+    if (downloadBtn) {
+      downloadBtn.classList.remove("is-disabled");
+      downloadBtn.removeAttribute("aria-disabled");
+    }
     flagInput.disabled = false;
     submitFlagBtn.disabled = false;
     setStepState(3);
-    drawStegoCanvas();
     stage3Card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
-
-  channelButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentChannel = btn.dataset.channel;
-      channelButtons.forEach((b) =>
-        b.setAttribute("aria-pressed", String(b === btn))
-      );
-      drawStegoCanvas();
-    });
-  });
-
-  if (keyForm) {
-    keyForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (keyInput.value.trim().toUpperCase() === STAGE_2_KEY) {
-        keyApplied = true;
-        stage3Feedback.textContent =
-          "Key accepted! Switch to the Blue LSB channel to read the hidden flag.";
-        stage3Feedback.dataset.state = "success";
-        drawStegoCanvas();
-      } else {
-        stage3Feedback.textContent =
-          "Invalid key. Check the key generated in Stage 2.";
-        stage3Feedback.dataset.state = "error";
-      }
-    });
   }
 
   if (flagForm) {
@@ -280,7 +196,7 @@
         victoryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } else {
         stage3Feedback.textContent =
-          "Incorrect flag. Apply the Stage 2 key and inspect the color channels.";
+          "Incorrect flag. Decode ctf_payload.png using ImageCypher.";
         stage3Feedback.dataset.state = "error";
       }
     });
@@ -291,6 +207,4 @@
       window.location.reload();
     });
   }
-
-  drawStegoCanvas();
 })();

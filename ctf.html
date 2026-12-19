@@ -13,7 +13,7 @@
     } catch (_) {}
   </script>
   <title>Operation: ImageCypher | Dulakshana Ranathunga CTF</title>
-  <meta name="description" content="Interactive 3-stage Capture the Flag puzzle inspired by Dulakshana Ranathunga's ImageCypher, D_KeyGen, and D_encrypter GitHub repositories.">
+  <meta name="description" content="Interactive 3-stage Capture the Flag puzzle where players warm up with a Binary Circuit Grid and then use Dulakshana Ranathunga's D_encrypter and ImageCypher GitHub repositories to capture the flag.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -71,61 +71,35 @@
         <p class="eyebrow"><span aria-hidden="true">&gt;_</span> Interactive Capture The Flag</p>
         <h1 class="ctf-title">Operation: <span class="accent-text">ImageCypher</span></h1>
         <p class="hero-summary">
-          A 3-stage brain puzzle inspired by my GitHub repositories
-          (<a href="https://github.com/Dulakshana-RAR/D_encrypter" target="_blank" rel="noopener noreferrer">D_encrypter</a>,
-          <a href="https://github.com/Dulakshana-RAR/D_KeyGen" target="_blank" rel="noopener noreferrer">D_KeyGen</a>, and
-          <a href="https://github.com/Dulakshana-RAR/ImageCypher" target="_blank" rel="noopener noreferrer">ImageCypher</a>).
-          Crack all three stages to capture the final flag.
+          Start with the binary circuit icebreaker, then use my actual GitHub programs
+          (<a href="https://github.com/Dulakshana-RAR/D_encrypter" target="_blank" rel="noopener noreferrer">D_encrypter</a>
+          and
+          <a href="https://github.com/Dulakshana-RAR/ImageCypher" target="_blank" rel="noopener noreferrer">ImageCypher</a>)
+          to decode the payloads and capture the final flag.
         </p>
 
         <ol class="ctf-stepper" aria-label="Puzzle progress">
-          <li class="ctf-step is-active" id="step-ind-1">1. Cipher Recon</li>
-          <li class="ctf-step" id="step-ind-2">2. Binary Circuit</li>
-          <li class="ctf-step" id="step-ind-3">3. Pixel Steganography</li>
+          <li class="ctf-step is-active" id="step-ind-1">1. Binary Circuit</li>
+          <li class="ctf-step" id="step-ind-2">2. D_encrypter</li>
+          <li class="ctf-step" id="step-ind-3">3. ImageCypher</li>
         </ol>
       </div>
     </section>
 
     <section class="section ctf-stages">
       <div class="container stack-list">
-        <!-- [STAGE_1_INTERCEPT] RF9FTkNSWVBURVI= -->
-
-        <!-- Stage 1 -->
+        <!-- Stage 1 (Icebreaker): 4x4 Binary Circuit Grid -->
         <article class="info-card ctf-card" id="stage-1">
           <div class="timeline-header">
             <div>
-              <h2>Stage 1: Cipher Recon</h2>
-              <p class="org-name">Uncover the hidden payload and identify the repository</p>
+              <h2>Stage 1: Binary Circuit Icebreaker</h2>
+              <p class="org-name">Align all 16 processor nodes to unlock Stage 2</p>
             </div>
             <span class="date-badge" id="stage-1-status">Active</span>
           </div>
           <p class="muted-copy">
-            A payload was left behind in the shadows of this page. Track it down, decode it, and match it to the right GitHub repository.
-          </p>
-          <form id="stage-1-form" class="ctf-form">
-            <label for="stage-1-input" class="visually-hidden">Decoded Stage 1 codename</label>
-            <input type="text" id="stage-1-input" class="ctf-input" placeholder="Enter codename..." autocomplete="off" required>
-            <button type="submit" class="btn btn-primary">Verify</button>
-            <button type="button" class="btn btn-secondary" data-hint-target="hint-1">Hint</button>
-          </form>
-          <p id="hint-1" class="ctf-hint" hidden>
-            Hint: Inspect the page source or DevTools Elements for a hidden Base64 comment, then decode it and check Dulakshana's C# encryption repositories on GitHub.
-          </p>
-          <p id="stage-1-feedback" class="ctf-feedback" aria-live="polite"></p>
-        </article>
-
-        <!-- Stage 2 -->
-        <article class="info-card ctf-card is-locked" id="stage-2">
-          <div class="timeline-header">
-            <div>
-              <h2>Stage 2: Binary Circuit Grid (D_KeyGen)</h2>
-              <p class="org-name">Align all 16 processor nodes to generate the decryption key</p>
-            </div>
-            <span class="date-badge" id="stage-2-status">Locked</span>
-          </div>
-          <p class="muted-copy">
             Clicking any node flips it and its adjacent (up, down, left, right) neighbors.
-            Bring all 16 circuit nodes <strong>ONLINE</strong> to validate the <code>D_KeyGen</code> key.
+            Bring all 16 circuit nodes <strong>ONLINE</strong> (<code>1</code>) to unlock the encrypted payload.
           </p>
 
           <div class="circuit-layout">
@@ -135,49 +109,69 @@
               <p class="ctf-stat">Nodes Online: <strong id="nodes-online">0 / 16</strong></p>
               <p class="ctf-stat">Moves: <strong id="circuit-moves">0</strong></p>
               <div class="ctf-btn-row">
-                <button type="button" id="circuit-reset" class="btn btn-secondary" disabled>Reset Grid</button>
-                <button type="button" class="btn btn-secondary" data-hint-target="hint-2">Hint</button>
+                <button type="button" id="circuit-reset" class="btn btn-secondary">Reset Grid</button>
+                <button type="button" class="btn btn-secondary" data-hint-target="hint-1">Hint</button>
               </div>
-              <p id="hint-2" class="ctf-hint" hidden>
+              <p id="hint-1" class="ctf-hint" hidden>
                 Hint: From a fresh reset, this circuit can be solved in just 3 clicks. Look at how corner and edge flips balance the offline nodes.
               </p>
             </div>
           </div>
+          <p id="stage-1-feedback" class="ctf-feedback" aria-live="polite"></p>
+        </article>
+
+        <!-- Stage 2: Real D_encrypter AES ciphertext -->
+        <article class="info-card ctf-card is-locked" id="stage-2">
+          <div class="timeline-header">
+            <div>
+              <h2>Stage 2: Decrypt the Payload</h2>
+              <p class="org-name">Requires: <a href="https://github.com/Dulakshana-RAR/D_encrypter" target="_blank" rel="noopener noreferrer">Dulakshana-RAR/D_encrypter</a></p>
+            </div>
+            <span class="date-badge" id="stage-2-status">Locked</span>
+          </div>
+          <p class="muted-copy">
+            The ciphertext below was encrypted using my <strong>D_encrypter</strong> application.
+            Run the program (or inspect its AES logic in the repository) to recover the plaintext passphrase.
+          </p>
+          <div class="ctf-terminal">
+            <code>X8YCo4qnXMpR9c4zTyYuku9enPQr1l0sCyqOQsJJs8k=</code>
+          </div>
+          <form id="stage-2-form" class="ctf-form">
+            <label for="stage-2-input" class="visually-hidden">Decrypted Stage 2 passphrase</label>
+            <input type="text" id="stage-2-input" class="ctf-input" placeholder="Enter decrypted plaintext..." autocomplete="off" disabled required>
+            <button type="submit" id="stage-2-submit-btn" class="btn btn-primary" disabled>Verify</button>
+            <button type="button" class="btn btn-secondary" data-hint-target="hint-2">Hint</button>
+          </form>
+          <p id="hint-2" class="ctf-hint" hidden>
+            Hint: Clone or open <code>Dulakshana-RAR/D_encrypter</code> (<code>Form1.cs</code> and <code>AesOperation.cs</code>). Paste the ciphertext into the Decrypt field—or use the AES-256-CBC key and zero IV defined in the source.
+          </p>
           <p id="stage-2-feedback" class="ctf-feedback" aria-live="polite"></p>
         </article>
 
-        <!-- Stage 3 -->
+        <!-- Stage 3: Real ImageCypher PNG payload -->
         <article class="info-card ctf-card is-locked" id="stage-3">
           <div class="timeline-header">
             <div>
-              <h2>Stage 3: Pixel Steganography (ImageCypher)</h2>
-              <p class="org-name">Extract the hidden binary message stored inside the color channels</p>
+              <h2>Stage 3: Extract the Hidden Flag</h2>
+              <p class="org-name">Requires: <a href="https://github.com/Dulakshana-RAR/ImageCypher" target="_blank" rel="noopener noreferrer">Dulakshana-RAR/ImageCypher</a></p>
             </div>
             <span class="date-badge" id="stage-3-status">Locked</span>
           </div>
           <p class="muted-copy">
-            A secret is embedded inside the color channels below—just like <strong>ImageCypher</strong>.
-            Apply your Stage 2 key and isolate the right channel to extract the flag.
+            Download the PNG payload below and decode it using my <strong>ImageCypher</strong> program
+            (or reverse-engineer <code>readXP()</code> from the repository) to extract the flag.
           </p>
 
           <div class="stego-layout">
             <div class="stego-canvas-wrap">
-              <canvas id="stego-canvas" width="260" height="110" aria-label="ImageCypher steganography puzzle canvas"></canvas>
+              <img src="assets/ctf_payload.png" alt="ImageCypher steganography payload PNG" width="200" height="64" class="stego-img">
             </div>
 
             <div class="stego-controls">
-              <div class="ctf-btn-row" role="group" aria-label="Color channel filter">
-                <button type="button" class="filter-btn channel-btn" data-channel="composite" aria-pressed="true" disabled>Composite</button>
-                <button type="button" class="filter-btn channel-btn" data-channel="red" aria-pressed="false" disabled>Red</button>
-                <button type="button" class="filter-btn channel-btn" data-channel="green" aria-pressed="false" disabled>Green</button>
-                <button type="button" class="filter-btn channel-btn" data-channel="blue-lsb" aria-pressed="false" disabled>Blue LSB</button>
+              <div class="ctf-btn-row">
+                <a href="assets/ctf_payload.png" download="ctf_payload.png" class="btn btn-secondary is-disabled" id="download-payload-btn" aria-disabled="true">Download ctf_payload.png</a>
+                <a href="https://github.com/Dulakshana-RAR/ImageCypher" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Open ImageCypher Repo</a>
               </div>
-
-              <form id="stage-3-key-form" class="ctf-form">
-                <label for="stage-3-key" class="visually-hidden">Stage 2 decryption key</label>
-                <input type="text" id="stage-3-key" class="ctf-input" placeholder="Stage 2 Key (e.g. KEY-...)" autocomplete="off" disabled required>
-                <button type="submit" id="stage-3-decrypt-btn" class="btn btn-secondary" disabled>Apply Key</button>
-              </form>
 
               <form id="stage-3-flag-form" class="ctf-form">
                 <label for="stage-3-flag" class="visually-hidden">Final flag</label>
@@ -186,7 +180,7 @@
                 <button type="button" class="btn btn-secondary" data-hint-target="hint-3">Hint</button>
               </form>
               <p id="hint-3" class="ctf-hint" hidden>
-                Hint: Apply the Stage 2 key first, then inspect the Blue LSB channel.
+                Hint: Load <code>ctf_payload.png</code> in <code>ImageCypher</code> and click Read. If you're reading the source instead, check <code>readXP()</code> in <code>ImageCypher/Form1.cs</code>—it reads 152 black/white pixels along row <code>y = 0</code> as 8-bit ASCII.
               </p>
             </div>
           </div>
@@ -198,18 +192,17 @@
           <div class="timeline-header">
             <div>
               <h2>Flag Captured! System Unlocked</h2>
-              <p class="org-name">FLAG{D_RAR_CYPHER_2026}</p>
+              <p class="org-name">FLAG{D_RAR_IMG_CTF}</p>
             </div>
             <span class="date-badge active-badge">Solved</span>
           </div>
           <p class="muted-copy">
-            Nice work! You cracked all 3 stages using source recon, binary circuit logic, and pixel steganography.
-            Explore the real C# repositories behind this challenge on GitHub:
+            Well played! You aligned the binary circuit, decrypted the real <code>D_encrypter</code> ciphertext, and extracted the hidden flag from <code>ctf_payload.png</code> using <code>ImageCypher</code>.
           </p>
           <div class="hero-actions">
             <a href="https://github.com/Dulakshana-RAR/ImageCypher" target="_blank" rel="noopener noreferrer" class="btn btn-primary">ImageCypher Repo</a>
-            <a href="https://github.com/Dulakshana-RAR/D_KeyGen" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">D_KeyGen Repo</a>
             <a href="https://github.com/Dulakshana-RAR/D_encrypter" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">D_encrypter Repo</a>
+            <a href="https://github.com/Dulakshana-RAR/D_KeyGen" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">D_KeyGen Repo</a>
             <button type="button" id="ctf-play-again" class="btn btn-secondary">Play Again</button>
           </div>
         </article>
