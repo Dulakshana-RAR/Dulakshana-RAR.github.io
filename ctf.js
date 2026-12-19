@@ -1,6 +1,16 @@
 (() => {
-  const STAGE_2_ANSWER = "D_ENCRYPTER_SOLVED";
-  const FINAL_FLAG = "FLAG{D_RAR_IMG_CTF}";
+  const STAGE_2_HASH =
+    "39d1bfefece2a29f47cbf475374389c8997a46863b71000e69c507fe47ade661";
+  const FINAL_FLAG_HASH =
+    "8ef889cd6e82f77d03e9e95ab85ee2c7874cbc90dfa0aaf732c5fde685551abd";
+
+  async function sha256Hex(value) {
+    const data = new TextEncoder().encode(value);
+    const digest = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(digest))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
 
   const progressBadge = document.getElementById("ctf-progress-badge");
   const stepIndicators = [
@@ -139,10 +149,11 @@
   }
 
   if (stage2Form) {
-    stage2Form.addEventListener("submit", (e) => {
+    stage2Form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const guess = stage2Input.value.trim().toUpperCase();
-      if (guess === STAGE_2_ANSWER) {
+      const digest = await sha256Hex(guess);
+      if (digest === STAGE_2_HASH) {
         stage2Feedback.textContent =
           "Verified! Stage 3 (ImageCypher) is now unlocked.";
         stage2Feedback.dataset.state = "success";
@@ -183,14 +194,19 @@
     stage3Card.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
+  const victoryFlagDisplay = document.getElementById("victory-flag-display");
+
   if (flagForm) {
-    flagForm.addEventListener("submit", (e) => {
+    flagForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (flagInput.value.trim().toUpperCase() === FINAL_FLAG) {
+      const guess = flagInput.value.trim().toUpperCase();
+      const digest = await sha256Hex(guess);
+      if (digest === FINAL_FLAG_HASH) {
         stage3Status.textContent = "Solved";
         stage3Status.classList.add("active-badge");
         stage3Feedback.textContent = "Flag captured!";
         stage3Feedback.dataset.state = "success";
+        if (victoryFlagDisplay) victoryFlagDisplay.textContent = guess;
         setStepState(4);
         victoryCard.hidden = false;
         victoryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
