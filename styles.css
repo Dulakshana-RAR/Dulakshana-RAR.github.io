@@ -1061,6 +1061,13 @@ a:hover {
   opacity: 0.65;
 }
 
+.player-note {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 0.86em;
+  margin-left: 0.35rem;
+}
+
 .ctf-terminal {
   display: flex;
   align-items: center;
