@@ -28,14 +28,14 @@
     previewImg.alt = `Completion card for ${stats.name}`;
   }
 
-  const dareText = `I just cracked all 4 stages of Operation: ImageCypher (${stats.moves}, ${stats.time})! I dare you to beat it: ${GAME_URL}`;
+  const dareText = `I just cracked all 4 stages of Operation: Cipher Breach (${stats.moves}, ${stats.time})! I dare you to beat it: ${GAME_URL}`;
 
   if (whatsappLink) {
     whatsappLink.href = `https://wa.me/?text=${encodeURIComponent(dareText)}`;
   }
   if (gmailLink) {
     const subject = encodeURIComponent(
-      `I beat Operation: ImageCypher — Dare you to try!`
+      `I beat Operation: Cipher Breach — Dare you to try!`
     );
     const body = encodeURIComponent(dareText);
     gmailLink.href = `https://mail.google.com/mail/?view=cm&su=${subject}&body=${body}`;
@@ -72,7 +72,7 @@
             rendered.canvas.toBlob(resolve, "image/png")
           );
           const shareData = {
-            title: "Operation: ImageCypher — CTF Challenge",
+            title: "Operation: Cipher Breach — CTF Challenge",
             text: `I just cracked all 4 stages (${stats.moves}, ${stats.time})! I dare you to beat it:`,
             url: GAME_URL,
           };

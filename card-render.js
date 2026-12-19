@@ -70,7 +70,7 @@
 
     ctx.fillStyle = "#38bdf8";
     ctx.font = "600 14px 'JetBrains Mono', Consolas, monospace";
-    ctx.fillText(">_ OPERATION: IMAGECYPHER // MISSION COMPLETE", 48, 64);
+    ctx.fillText(">_ OPERATION: CIPHER BREACH // MISSION COMPLETE", 48, 64);
 
     ctx.fillStyle = "#e6f1ff";
     ctx.font = "700 32px Inter, 'Segoe UI', sans-serif";
@@ -225,12 +225,12 @@
     "rapist", "molest", "pedophile", "pedo", "kill", "suicide", "kys"
   ];
 
-  function normalizeForFilter(text) {
+  function normalizeForFilter(text, collapseRepeats) {
     const leet = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s" };
-    return text
+    const mapped = text
       .toLowerCase()
-      .replace(/[013457@$]/g, (ch) => leet[ch] || ch)
-      .replace(/(.)\1{2,}/g, "$1$1");
+      .replace(/[013457@$]/g, (ch) => leet[ch] || ch);
+    return collapseRepeats ? mapped.replace(/(.)\1{2,}/g, "$1$1") : mapped;
   }
 
   function validatePlayerName(raw) {
@@ -245,16 +245,21 @@
       };
     }
 
-    const normalized = normalizeForFilter(trimmed);
-    const words = normalized.split(/[\s._-]+/).filter(Boolean);
-    const compact = normalized.replace(/[\s._-]+/g, "");
+    const variants = [
+      normalizeForFilter(trimmed, false),
+      normalizeForFilter(trimmed, true),
+    ];
 
-    for (const term of BLOCKED_TERMS) {
-      if (words.includes(term) || compact.includes(term)) {
-        return {
-          ok: false,
-          reason: "Please choose an appropriate name or handle.",
-        };
+    for (const variant of variants) {
+      const words = variant.split(/[\s._-]+/).filter(Boolean);
+      const compact = variant.replace(/[\s._-]+/g, "");
+      for (const term of BLOCKED_TERMS) {
+        if (words.includes(term) || compact.includes(term)) {
+          return {
+            ok: false,
+            reason: "Please choose an appropriate name or handle.",
+          };
+        }
       }
     }
 

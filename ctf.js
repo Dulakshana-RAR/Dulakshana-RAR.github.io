@@ -378,7 +378,7 @@
           const entryLine = `${winnerName} | ${today} | ${moveText}`;
           const title = encodeURIComponent(`CTF Winner: ${winnerName}`);
           const body = encodeURIComponent(
-            `I completed Operation: ImageCypher (all 4 stages)!\n\nLine for \`winners.txt\`:\n\`\`\`\n${entryLine}\n\`\`\``
+            `I completed Operation: Cipher Breach (all 4 stages)!\n\nLine for \`winners.txt\`:\n\`\`\`\n${entryLine}\n\`\`\``
           );
           claimWinnerLink.href = `https://github.com/Dulakshana-RAR/Dulakshana-RAR.github.io/issues/new?title=${title}&body=${body}`;
           claimWinnerLink.addEventListener(
