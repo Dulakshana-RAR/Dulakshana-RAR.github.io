@@ -206,10 +206,6 @@
             </div>
             <span class="date-badge" id="stage-4-status">Locked</span>
           </div>
-          <p class="muted-copy">
-            A satellite coordinate ping was embedded inside this page's source.
-            Find it, decode it, inspect the location on Google Maps (Satellite view), and enter the <strong>shape</strong> visible from orbit.
-          </p>
           <form id="stage-4-form" class="ctf-form">
             <label for="stage-4-input" class="visually-hidden">Shape visible from satellite view</label>
             <input type="text" id="stage-4-input" class="ctf-input" placeholder="What shape do you see from above?" autocomplete="off" disabled required>
@@ -217,7 +213,7 @@
             <button type="button" class="btn btn-secondary" data-hint-target="hint-4">Hint</button>
           </form>
           <p id="hint-4" class="ctf-hint" hidden>
-            Inspect <code>&lt;head&gt;</code> in DevTools Elements / View Source for a <code>geo-telemetry</code> meta tag, decode its Base64 coordinates, and search them on Google Maps Satellite view.
+            A satellite coordinate ping is hidden inside this page's source. Find and decode it, inspect the location on Google Maps (Satellite view), and enter the shape visible from above.
           </p>
           <p id="stage-4-feedback" class="ctf-feedback" aria-live="polite"></p>
         </article>

@@ -323,7 +323,7 @@
         victoryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } else {
         stage4Feedback.textContent =
-          "Not quite. Find the coordinates in the page source and check Google Maps Satellite view.";
+          "Not quite. Keep exploring the signal and terrain.";
         stage4Feedback.dataset.state = "error";
       }
     });
