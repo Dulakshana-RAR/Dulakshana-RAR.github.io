@@ -3,8 +3,8 @@
 
   /* Dark-blue & black tech palette (with light mode toggle support) */
   --bg: light-dark(#f1f5f9, #04070d);
-  --surface: light-dark(#ffffff, #0a1222);
-  --surface-elevated: light-dark(#e2e8f0, #101d36);
+  --surface: light-dark(rgb(255 255 255 / 0.74), rgb(10 18 34 / 0.66));
+  --surface-elevated: light-dark(rgb(226 232 240 / 0.78), rgb(16 29 54 / 0.72));
   --text: light-dark(#0f172a, #e6f1ff);
   --text-muted: light-dark(#475569, #8fa8c8);
   --border: light-dark(#cbd5e1, #1a2d4d);
@@ -907,6 +907,14 @@ a:hover {
   .bg-depth {
     display: none;
   }
+}
+
+.timeline-card,
+.info-card,
+.project-card,
+.skill-group,
+.contact-card {
+  backdrop-filter: blur(8px);
 }
 
 /* Expandable Organizations Summary Card inside Education */
