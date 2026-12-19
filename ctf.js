@@ -56,7 +56,7 @@
         unlockStage2();
       } else {
         stage1Feedback.textContent =
-          "Not quite. Decode RF9FTkNSWVBURVI= from Base64 and try again.";
+          "Not quite. Inspect the page source and trace the repository clue.";
         stage1Feedback.dataset.state = "error";
       }
     });
@@ -280,7 +280,7 @@
         victoryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } else {
         stage3Feedback.textContent =
-          "Incorrect flag format. Apply the Stage 2 key and inspect the Blue LSB channel.";
+          "Incorrect flag. Apply the Stage 2 key and inspect the color channels.";
         stage3Feedback.dataset.state = "error";
       }
     });
