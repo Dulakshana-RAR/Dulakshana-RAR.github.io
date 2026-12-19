@@ -1185,9 +1185,8 @@ a:hover {
 
 .stego-img {
   display: block;
-  width: 240px;
+  width: min(100%, 320px);
   height: auto;
-  image-rendering: pixelated;
 }
 
 .is-disabled {
