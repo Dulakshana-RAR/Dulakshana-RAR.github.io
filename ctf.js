@@ -358,7 +358,7 @@
     ctx.fillStyle = "#8fa8c8";
     ctx.font = "400 16px Inter, 'Segoe UI', sans-serif";
     ctx.fillText(
-      "You cracked all 4 stages of the CTF challenge. Awarded by D.rar (dulakshana-rar.github.io)",
+      "You cracked all 4 stages of the CTF challenge.",
       48,
       146,
       w - 96
@@ -422,6 +422,70 @@
       ctx.fillText(skill, sx + 14, sy + 22);
       sx += pillW + 12;
     });
+
+    // QR Code to https://dulakshana-rar.github.io/ctf.html (29x29 modules)
+    const qrRows = [
+      "11111110011001000111001111111",
+      "10000010001011110100001000001",
+      "10111010111000001011001011101",
+      "10111010111101110100101011101",
+      "10111010101111001011101011101",
+      "10000010110100010100101000001",
+      "11111110101010101010101111111",
+      "00000000100100011000000000000",
+      "10111110001101111100001111100",
+      "01010100011010101111111110001",
+      "10110111010100111010011110000",
+      "01100100010100000001001011010",
+      "11001110100001110100100001100",
+      "00000000010011001001101110001",
+      "00000010000010111000110011100",
+      "11100001101100101010101100010",
+      "01010111111101100101000001100",
+      "11001101000101000111011110101",
+      "10010010000100111010111110100",
+      "10110101100000001010010110010",
+      "10001111001110000100111110111",
+      "00000000111101001000100011111",
+      "11111110001101111001101011100",
+      "10000010111101010001100010000",
+      "10111010111110100100111110111",
+      "10111010101011001010100101111",
+      "10111010101010010111111111110",
+      "10000010011011101010110011010",
+      "11111110111010000111000110100",
+    ];
+    const qrCell = 3.2;
+    const qrQuiet = 8;
+    const qrSize = qrRows.length * qrCell + qrQuiet * 2;
+    const qrX = w - 48 - qrSize;
+    const qrY = 286;
+
+    ctx.fillStyle = "#e6f1ff";
+    ctx.fillRect(qrX, qrY, qrSize, qrSize);
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(qrX, qrY, qrSize, qrSize);
+
+    ctx.fillStyle = "#04070d";
+    for (let r = 0; r < qrRows.length; r++) {
+      for (let col = 0; col < qrRows[r].length; col++) {
+        if (qrRows[r][col] === "1") {
+          ctx.fillRect(
+            qrX + qrQuiet + col * qrCell,
+            qrY + qrQuiet + r * qrCell,
+            qrCell,
+            qrCell
+          );
+        }
+      }
+    }
+
+    ctx.fillStyle = "#8fa8c8";
+    ctx.font = "500 11px 'JetBrains Mono', Consolas, monospace";
+    ctx.textAlign = "center";
+    ctx.fillText("SCAN TO PLAY", qrX + qrSize / 2, qrY + qrSize + 15);
+    ctx.textAlign = "left";
 
     // Footer signature
     ctx.fillStyle = "#8fa8c8";
