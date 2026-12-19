@@ -908,3 +908,82 @@ a:hover {
     display: none;
   }
 }
+
+/* Expandable Organizations Summary Card inside Education */
+.org-summary-card {
+  margin-top: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-elevated);
+  overflow: hidden;
+}
+
+.org-summary-card summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.org-summary-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.org-summary-card summary::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.org-summary-card[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.org-summary-card summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.org-summary-list {
+  margin: 0;
+  padding: 0.25rem 0.95rem 0.85rem;
+  border-top: 1px solid var(--border);
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.org-summary-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-top: 0.55rem;
+  font-size: 0.88rem;
+}
+
+.org-summary-list strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.org-summary-list span {
+  color: var(--accent);
+}
+
+.org-summary-list .org-period {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
