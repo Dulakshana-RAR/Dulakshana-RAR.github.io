@@ -184,6 +184,23 @@
   const stage2Input = document.getElementById("stage-2-input");
   const stage2SubmitBtn = document.getElementById("stage-2-submit-btn");
   const stage2Feedback = document.getElementById("stage-2-feedback");
+  const copyCipherBtn = document.getElementById("copy-cipher-btn");
+  const stage2CipherEl = document.getElementById("stage-2-cipher");
+
+  if (copyCipherBtn && stage2CipherEl) {
+    copyCipherBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(stage2CipherEl.textContent.trim());
+        const label = copyCipherBtn.querySelector(".copy-label");
+        if (label) {
+          label.textContent = "Copied!";
+          setTimeout(() => {
+            label.textContent = "Copy";
+          }, 1500);
+        }
+      } catch (_) {}
+    });
+  }
 
   function unlockStage2() {
     stage2Card.classList.remove("is-locked");
