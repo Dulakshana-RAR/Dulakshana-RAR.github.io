@@ -60,6 +60,7 @@
 
   let playerName = "";
   let stage1Unlocked = false;
+  let challengeStartMs = 0;
 
   if (playerForm) {
     playerForm.addEventListener("submit", (e) => {
@@ -67,6 +68,7 @@
       const entered = playerInput.value.trim();
       if (!entered) return;
       playerName = entered;
+      challengeStartMs = Date.now();
       playerInput.disabled = true;
       playerStartBtn.disabled = true;
       playerStatusSub.textContent = `Challenger: ${playerName}`;
@@ -292,6 +294,158 @@
   const stage4Input = document.getElementById("stage-4-input");
   const stage4SubmitBtn = document.getElementById("stage-4-submit-btn");
   const stage4Feedback = document.getElementById("stage-4-feedback");
+  const downloadCardBtn = document.getElementById("download-card-btn");
+
+  let lastCardStats = null;
+
+  function formatDuration(totalSec) {
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function downloadThankYouCard(stats) {
+    const w = 840;
+    const h = 460;
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext("2d");
+    if (!ctx) return;
+
+    // Background
+    ctx.fillStyle = "#04070d";
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle grid
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.08)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 28) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    for (let y = 0; y < h; y += 28) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+
+    // Ambient glow
+    const grad = ctx.createRadialGradient(w * 0.8, 70, 10, w * 0.8, 70, 320);
+    grad.addColorStop(0, "rgba(56, 189, 248, 0.22)");
+    grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Outer frame
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(20, 20, w - 40, h - 40);
+
+    // Eyebrow
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "600 14px 'JetBrains Mono', Consolas, monospace";
+    ctx.fillText(">_ OPERATION: IMAGECYPHER // MISSION COMPLETE", 48, 64);
+
+    // Thank you heading
+    ctx.fillStyle = "#e6f1ff";
+    ctx.font = "700 32px Inter, 'Segoe UI', sans-serif";
+    ctx.fillText(`Thank you for playing, ${stats.name}!`, 48, 114, w - 96);
+
+    ctx.fillStyle = "#8fa8c8";
+    ctx.font = "400 16px Inter, 'Segoe UI', sans-serif";
+    ctx.fillText(
+      "You cracked all 4 stages of the CTF challenge. Awarded by D.rar (dulakshana-rar.github.io)",
+      48,
+      146,
+      w - 96
+    );
+
+    // Stats boxes
+    const statItems = [
+      { label: "STAGES CLEARED", value: "4 / 4" },
+      { label: "CIRCUIT MOVES", value: String(stats.moves) },
+      { label: "TIME", value: stats.time },
+      { label: "DATE", value: stats.date },
+    ];
+    const boxW = 172;
+    const boxH = 74;
+    const startX = 48;
+    const boxY = 180;
+    statItems.forEach((item, idx) => {
+      const bx = startX + idx * (boxW + 18);
+      ctx.fillStyle = "rgba(16, 29, 54, 0.88)";
+      ctx.fillRect(bx, boxY, boxW, boxH);
+      ctx.strokeStyle = "#1a2d4d";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(bx, boxY, boxW, boxH);
+
+      ctx.fillStyle = "#8fa8c8";
+      ctx.font = "600 11px 'JetBrains Mono', Consolas, monospace";
+      ctx.fillText(item.label, bx + 14, boxY + 26);
+
+      ctx.fillStyle = "#e6f1ff";
+      ctx.font = "700 20px 'JetBrains Mono', Consolas, monospace";
+      ctx.fillText(item.value, bx + 14, boxY + 56);
+    });
+
+    // Skills section
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "600 13px 'JetBrains Mono', Consolas, monospace";
+    ctx.fillText("SKILLS DEMONSTRATED", 48, 296);
+
+    const skills = [
+      "Logic & Circuit Solving",
+      "AES-256 Cryptography",
+      "Image Steganography",
+      "Source Recon & OSINT",
+    ];
+    let sx = 48;
+    let sy = 316;
+    ctx.font = "500 14px Inter, 'Segoe UI', sans-serif";
+    skills.forEach((skill) => {
+      const pillW = ctx.measureText(skill).width + 28;
+      if (sx + pillW > w - 48) {
+        sx = 48;
+        sy += 44;
+      }
+      ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+      ctx.fillRect(sx, sy, pillW, 34);
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(sx, sy, pillW, 34);
+
+      ctx.fillStyle = "#7dd3fc";
+      ctx.fillText(skill, sx + 14, sy + 22);
+      sx += pillW + 12;
+    });
+
+    // Footer signature
+    ctx.fillStyle = "#8fa8c8";
+    ctx.font = "500 13px 'JetBrains Mono', Consolas, monospace";
+    ctx.fillText("© 2026 D.rar · Verified Completion Card", 48, h - 42);
+
+    const safeName =
+      stats.name.replace(/[^a-z0-9_-]+/gi, "_").replace(/^_+|_+$/g, "") ||
+      "player";
+    const link = document.createElement("a");
+    link.download = `D_rar_CTF_ThankYou_${safeName}.png`;
+    link.href = c.toDataURL("image/png");
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
+
+  if (downloadCardBtn) {
+    downloadCardBtn.addEventListener("click", () => {
+      if (lastCardStats) {
+        downloadThankYouCard(lastCardStats);
+      }
+    });
+  }
 
   function unlockStage4() {
     stage4Card.classList.remove("is-locked");
@@ -318,6 +472,17 @@
         const today = new Date().toISOString().slice(0, 10);
         const winnerName = playerName || "Anonymous";
         const moveText = `${moves} moves`;
+        const elapsedSec = challengeStartMs
+          ? Math.max(1, Math.round((Date.now() - challengeStartMs) / 1000))
+          : 0;
+
+        lastCardStats = {
+          name: winnerName,
+          moves: moveText,
+          time: formatDuration(elapsedSec),
+          date: today,
+        };
+        downloadThankYouCard(lastCardStats);
 
         if (victoryFlagDisplay) victoryFlagDisplay.textContent = capturedFlagText;
         if (victoryMessage) {
