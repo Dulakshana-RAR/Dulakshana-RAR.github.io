@@ -14,7 +14,7 @@
   </script>
   <title>Operation: ImageCypher | Dulakshana Ranathunga CTF</title>
   <meta name="geo-telemetry" content="NTIuNDc5NywgNjIuMTg1Nw==">
-  <meta name="description" content="Interactive 4-stage Capture the Flag puzzle combining a Binary Circuit Grid, D_encrypter, ImageCypher, and Satellite OSINT.">
+  <meta name="description" content="Interactive 4-stage Capture the Flag puzzle combining a Binary Circuit Grid, D_encrypter, ImageCypher, and a final recon challenge.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -76,14 +76,14 @@
           (<a href="https://github.com/Dulakshana-RAR/D_encrypter" target="_blank" rel="noopener noreferrer">D_encrypter</a>
           and
           <a href="https://github.com/Dulakshana-RAR/ImageCypher" target="_blank" rel="noopener noreferrer">ImageCypher</a>),
-          and finish with a satellite OSINT recon mission to claim your spot in the Hall of Fame.
+          and finish with the final recon challenge to claim your spot in the Hall of Fame.
         </p>
 
         <ol class="ctf-stepper" aria-label="Puzzle progress">
           <li class="ctf-step is-active" id="step-ind-1">1. Binary Circuit</li>
           <li class="ctf-step" id="step-ind-2">2. D_encrypter</li>
           <li class="ctf-step" id="step-ind-3">3. ImageCypher</li>
-          <li class="ctf-step" id="step-ind-4">4. Satellite OSINT</li>
+          <li class="ctf-step" id="step-ind-4">4. Final Signal</li>
         </ol>
       </div>
     </section>
@@ -197,18 +197,18 @@
           <p id="stage-3-feedback" class="ctf-feedback" aria-live="polite"></p>
         </article>
 
-        <!-- Stage 4: Satellite OSINT -->
+        <!-- Stage 4: Final Signal -->
         <article class="info-card ctf-card is-locked" id="stage-4">
           <div class="timeline-header">
             <div>
-              <h2>Stage 4: Satellite OSINT Recon</h2>
-              <p class="org-name">Trace the hidden coordinates and inspect the terrain from above</p>
+              <h2>Stage 4: Final Signal</h2>
+              <p class="org-name">Follow the hidden trace to its destination</p>
             </div>
             <span class="date-badge" id="stage-4-status">Locked</span>
           </div>
           <form id="stage-4-form" class="ctf-form">
-            <label for="stage-4-input" class="visually-hidden">Shape visible from satellite view</label>
-            <input type="text" id="stage-4-input" class="ctf-input" placeholder="What shape do you see from above?" autocomplete="off" disabled required>
+            <label for="stage-4-input" class="visually-hidden">Stage 4 answer</label>
+            <input type="text" id="stage-4-input" class="ctf-input" placeholder="Enter your answer..." autocomplete="off" disabled required>
             <button type="submit" id="stage-4-submit-btn" class="btn btn-primary" disabled>Complete Mission</button>
             <button type="button" class="btn btn-secondary" data-hint-target="hint-4">Hint</button>
           </form>

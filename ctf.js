@@ -255,7 +255,7 @@
         stage3Status.textContent = "Solved";
         stage3Status.classList.add("active-badge");
         stage3Feedback.textContent =
-          "Flag verified! Stage 4 (Satellite OSINT) is now unlocked.";
+          "Flag verified! Stage 4 is now unlocked.";
         stage3Feedback.dataset.state = "success";
         flagInput.disabled = true;
         submitFlagBtn.disabled = true;
