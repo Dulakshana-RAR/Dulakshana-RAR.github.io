@@ -88,14 +88,30 @@
 
     <section class="section ctf-stages">
       <div class="container stack-list">
+        <!-- Player Registration -->
+        <article class="info-card ctf-card" id="player-setup">
+          <div class="timeline-header">
+            <div>
+              <h2>Player Check-In</h2>
+              <p class="org-name" id="player-status-sub">Enter your name or handle to start the challenge</p>
+            </div>
+            <span class="date-badge" id="player-status-badge">Ready</span>
+          </div>
+          <form id="player-form" class="ctf-form">
+            <label for="player-name-input" class="visually-hidden">Player name or handle</label>
+            <input type="text" id="player-name-input" class="ctf-input" placeholder="Your name or GitHub handle..." maxlength="40" autocomplete="name" required>
+            <button type="submit" id="player-start-btn" class="btn btn-primary">Start Challenge</button>
+          </form>
+        </article>
+
         <!-- Stage 1 (Icebreaker): 4x4 Binary Circuit Grid -->
-        <article class="info-card ctf-card" id="stage-1">
+        <article class="info-card ctf-card is-locked" id="stage-1">
           <div class="timeline-header">
             <div>
               <h2>Stage 1: Binary Circuit Icebreaker</h2>
               <p class="org-name">Align all 16 processor nodes to unlock Stage 2</p>
             </div>
-            <span class="date-badge" id="stage-1-status">Active</span>
+            <span class="date-badge" id="stage-1-status">Locked</span>
           </div>
           <p class="muted-copy">
             Clicking any node flips it and its adjacent (up, down, left, right) neighbors.
@@ -109,7 +125,7 @@
               <p class="ctf-stat">Nodes Online: <strong id="nodes-online">0 / 16</strong></p>
               <p class="ctf-stat">Moves: <strong id="circuit-moves">0</strong></p>
               <div class="ctf-btn-row">
-                <button type="button" id="circuit-reset" class="btn btn-secondary">Reset Grid</button>
+                <button type="button" id="circuit-reset" class="btn btn-secondary" disabled>Reset Grid</button>
                 <button type="button" class="btn btn-secondary" data-hint-target="hint-1">Hint</button>
               </div>
               <p id="hint-1" class="ctf-hint" hidden>
@@ -188,15 +204,29 @@
             </div>
             <span class="date-badge active-badge">Solved</span>
           </div>
-          <p class="muted-copy">
+          <p class="muted-copy" id="victory-message">
             Well played! You aligned the binary circuit, decrypted the real <code>D_encrypter</code> ciphertext, and extracted the hidden flag from <code>ctf_payload.png</code> using <code>ImageCypher</code>.
           </p>
           <div class="hero-actions">
-            <a href="https://github.com/Dulakshana-RAR/ImageCypher" target="_blank" rel="noopener noreferrer" class="btn btn-primary">ImageCypher Repo</a>
+            <a href="https://github.com/Dulakshana-RAR/Dulakshana-RAR.github.io/issues/new" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="claim-winner-link">Submit Name to Official Winners</a>
+            <a href="https://github.com/Dulakshana-RAR/ImageCypher" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">ImageCypher Repo</a>
             <a href="https://github.com/Dulakshana-RAR/D_encrypter" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">D_encrypter Repo</a>
-            <a href="https://github.com/Dulakshana-RAR/D_KeyGen" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">D_KeyGen Repo</a>
             <button type="button" id="ctf-play-again" class="btn btn-secondary">Play Again</button>
           </div>
+        </article>
+
+        <!-- Hall of Fame / Winners -->
+        <article class="info-card ctf-card" id="hall-of-fame">
+          <div class="timeline-header">
+            <div>
+              <h2>Hall of Fame (Winners)</h2>
+              <p class="org-name">Challengers who captured the flag</p>
+            </div>
+            <span class="date-badge" id="winners-count-badge">0 Winners</span>
+          </div>
+          <ul class="winners-list" id="winners-list" role="list">
+            <li class="muted-copy">Loading winners...</li>
+          </ul>
         </article>
       </div>
     </section>

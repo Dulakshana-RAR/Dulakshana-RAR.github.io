@@ -3,6 +3,7 @@
     "39d1bfefece2a29f47cbf475374389c8997a46863b71000e69c507fe47ade661";
   const FINAL_FLAG_HASH =
     "8ef889cd6e82f77d03e9e95ab85ee2c7874cbc90dfa0aaf732c5fde685551abd";
+  const LOCAL_WINNERS_KEY = "ctf_local_winners";
 
   async function sha256Hex(value) {
     const data = new TextEncoder().encode(value);
@@ -42,7 +43,33 @@
     });
   }
 
+  // --- Player Check-In ---
+  const playerForm = document.getElementById("player-form");
+  const playerInput = document.getElementById("player-name-input");
+  const playerStartBtn = document.getElementById("player-start-btn");
+  const playerStatusSub = document.getElementById("player-status-sub");
+  const playerStatusBadge = document.getElementById("player-status-badge");
+
+  let playerName = "";
+  let stage1Unlocked = false;
+
+  if (playerForm) {
+    playerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = playerInput.value.trim();
+      if (!entered) return;
+      playerName = entered;
+      playerInput.disabled = true;
+      playerStartBtn.disabled = true;
+      playerStatusSub.textContent = `Challenger: ${playerName}`;
+      playerStatusBadge.textContent = "Playing";
+      playerStatusBadge.classList.add("active-badge");
+      unlockStage1();
+    });
+  }
+
   // --- Stage 1 (Icebreaker): 4x4 Binary Circuit Grid ---
+  const stage1Card = document.getElementById("stage-1");
   const gridEl = document.getElementById("circuit-grid");
   const nodesOnlineEl = document.getElementById("nodes-online");
   const movesEl = document.getElementById("circuit-moves");
@@ -53,6 +80,17 @@
   let gridState = Array(16).fill(true);
   let moves = 0;
   let stage1Solved = false;
+
+  function unlockStage1() {
+    stage1Unlocked = true;
+    if (stage1Card) stage1Card.classList.remove("is-locked");
+    if (stage1Status) stage1Status.textContent = "Active";
+    if (resetBtn) resetBtn.disabled = false;
+    renderGrid();
+    if (stage1Card) {
+      stage1Card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
 
   function applyToggle(arr, index) {
     const row = Math.floor(index / 4);
@@ -93,7 +131,7 @@
         `Row ${row} Column ${col}: ${isOn ? "Online" : "Offline"}`
       );
       cell.textContent = isOn ? "1" : "0";
-      cell.disabled = stage1Solved;
+      cell.disabled = !stage1Unlocked || stage1Solved;
       cell.addEventListener("click", () => handleNodeClick(idx));
       gridEl.appendChild(cell);
     });
@@ -103,7 +141,7 @@
   }
 
   function handleNodeClick(idx) {
-    if (stage1Solved) return;
+    if (!stage1Unlocked || stage1Solved) return;
     applyToggle(gridState, idx);
     moves += 1;
     renderGrid();
@@ -123,7 +161,7 @@
 
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
-      if (!stage1Solved) {
+      if (stage1Unlocked && !stage1Solved) {
         initGridState();
       }
     });
@@ -179,6 +217,9 @@
   const submitFlagBtn = document.getElementById("stage-3-submit-btn");
   const stage3Feedback = document.getElementById("stage-3-feedback");
   const victoryCard = document.getElementById("ctf-victory");
+  const victoryFlagDisplay = document.getElementById("victory-flag-display");
+  const victoryMessage = document.getElementById("victory-message");
+  const claimWinnerLink = document.getElementById("claim-winner-link");
   const playAgainBtn = document.getElementById("ctf-play-again");
 
   function unlockStage3() {
@@ -194,8 +235,6 @@
     stage3Card.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  const victoryFlagDisplay = document.getElementById("victory-flag-display");
-
   if (flagForm) {
     flagForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -206,7 +245,29 @@
         stage3Status.classList.add("active-badge");
         stage3Feedback.textContent = "Flag captured!";
         stage3Feedback.dataset.state = "success";
+        flagInput.disabled = true;
+        submitFlagBtn.disabled = true;
+
+        const today = new Date().toISOString().slice(0, 10);
+        const winnerName = playerName || "Anonymous";
+        const moveText = `${moves} moves`;
+
         if (victoryFlagDisplay) victoryFlagDisplay.textContent = guess;
+        if (victoryMessage) {
+          victoryMessage.textContent = `Well played, ${winnerName}! You aligned the binary circuit (${moveText}), decrypted the D_encrypter ciphertext, and extracted the hidden flag from ctf_payload.png.`;
+        }
+        if (claimWinnerLink) {
+          const entryLine = `${winnerName} | ${today} | ${moveText}`;
+          const title = encodeURIComponent(`CTF Winner: ${winnerName}`);
+          const body = encodeURIComponent(
+            `I completed Operation: ImageCypher!\n\nLine for \`winners.txt\`:\n\`\`\`\n${entryLine}\n\`\`\``
+          );
+          claimWinnerLink.href = `https://github.com/Dulakshana-RAR/Dulakshana-RAR.github.io/issues/new?title=${title}&body=${body}`;
+        }
+
+        saveLocalWinner({ name: winnerName, date: today, moves: moveText, local: true });
+        await loadAndRenderWinners();
+
         setStepState(4);
         victoryCard.hidden = false;
         victoryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -223,4 +284,87 @@
       window.location.reload();
     });
   }
+
+  // --- Hall of Fame / Winners ---
+  const winnersListEl = document.getElementById("winners-list");
+  const winnersCountBadge = document.getElementById("winners-count-badge");
+
+  function getLocalWinners() {
+    try {
+      const raw = localStorage.getItem(LOCAL_WINNERS_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveLocalWinner(entry) {
+    try {
+      const current = getLocalWinners();
+      current.push(entry);
+      localStorage.setItem(LOCAL_WINNERS_KEY, JSON.stringify(current));
+    } catch (_) {}
+  }
+
+  async function loadAndRenderWinners() {
+    if (!winnersListEl) return;
+    const official = [];
+    try {
+      const res = await fetch("winners.txt", { cache: "no-store" });
+      if (res.ok) {
+        const text = await res.text();
+        text.split(/\r?\n/).forEach((line) => {
+          const trimmed = line.trim();
+          if (!trimmed || trimmed.startsWith("#")) return;
+          const parts = trimmed.split("|").map((p) => p.trim());
+          official.push({
+            name: parts[0] || "Challenger",
+            date: parts[1] || "",
+            moves: parts[2] || "",
+            local: false,
+          });
+        });
+      }
+    } catch (_) {}
+
+    const combined = [...official, ...getLocalWinners()];
+    winnersListEl.innerHTML = "";
+
+    if (winnersCountBadge) {
+      winnersCountBadge.textContent = `${combined.length} ${
+        combined.length === 1 ? "Winner" : "Winners"
+      }`;
+    }
+
+    if (combined.length === 0) {
+      const emptyLi = document.createElement("li");
+      emptyLi.className = "muted-copy";
+      emptyLi.textContent = "No winners recorded yet. Be the first!";
+      winnersListEl.appendChild(emptyLi);
+      return;
+    }
+
+    combined.forEach((w, index) => {
+      const li = document.createElement("li");
+      li.className = "winner-row";
+
+      const left = document.createElement("span");
+      left.className = "winner-name";
+      left.textContent = `#${index + 1} ${w.name}`;
+
+      const right = document.createElement("span");
+      right.className = "winner-meta";
+      const metaParts = [w.date, w.moves, w.local ? "This browser" : ""].filter(
+        Boolean
+      );
+      right.textContent = metaParts.join(" · ");
+
+      li.appendChild(left);
+      li.appendChild(right);
+      winnersListEl.appendChild(li);
+    });
+  }
+
+  loadAndRenderWinners();
 })();

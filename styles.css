@@ -1199,6 +1199,37 @@ a:hover {
   box-shadow: 0 0 24px rgb(34 197 94 / 0.16);
 }
 
+.winners-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.winner-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.winner-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.winner-meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 @media (max-width: 720px) {
   .circuit-layout,
   .stego-layout {
