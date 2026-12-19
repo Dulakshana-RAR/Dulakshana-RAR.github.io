@@ -129,10 +129,6 @@
             </div>
             <span class="date-badge" id="stage-2-status">Locked</span>
           </div>
-          <p class="muted-copy">
-            The ciphertext below was encrypted using my <strong>D_encrypter</strong> application.
-            Run the program (or inspect its AES logic in the repository) to recover the plaintext passphrase.
-          </p>
           <div class="ctf-terminal">
             <code>X8YCo4qnXMpR9c4zTyYuku9enPQr1l0sCyqOQsJJs8k=</code>
           </div>
@@ -143,7 +139,7 @@
             <button type="button" class="btn btn-secondary" data-hint-target="hint-2">Hint</button>
           </form>
           <p id="hint-2" class="ctf-hint" hidden>
-            Hint: Clone or open <code>Dulakshana-RAR/D_encrypter</code> (<code>Form1.cs</code> and <code>AesOperation.cs</code>). Paste the ciphertext into the Decrypt field—or use the AES-256-CBC key and zero IV defined in the source.
+            The ciphertext above was encrypted using my <strong>D_encrypter</strong> application. Run the program (or inspect its AES logic in the repository) to recover the plaintext passphrase.
           </p>
           <p id="stage-2-feedback" class="ctf-feedback" aria-live="polite"></p>
         </article>
@@ -157,10 +153,6 @@
             </div>
             <span class="date-badge" id="stage-3-status">Locked</span>
           </div>
-          <p class="muted-copy">
-            Download the PNG payload below and decode it using my <strong>ImageCypher</strong> program
-            (or reverse-engineer <code>readXP()</code> from the repository) to extract the flag.
-          </p>
 
           <div class="stego-layout">
             <div class="stego-canvas-wrap">
@@ -180,7 +172,7 @@
                 <button type="button" class="btn btn-secondary" data-hint-target="hint-3">Hint</button>
               </form>
               <p id="hint-3" class="ctf-hint" hidden>
-                Hint: Load <code>ctf_payload.png</code> in <code>ImageCypher</code> and click Read. If you're reading the source instead, check <code>readXP()</code> in <code>ImageCypher/Form1.cs</code>—it reads 152 black/white pixels along row <code>y = 0</code> as 8-bit ASCII.
+                Download the PNG payload and decode it using my <strong>ImageCypher</strong> program (or reverse-engineer <code>readXP()</code> from the repository) to extract the flag.
               </p>
             </div>
           </div>
