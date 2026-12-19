@@ -1271,6 +1271,20 @@ a:hover {
   color: var(--text-muted);
 }
 
+.card-preview-wrap {
+  margin: 1.25rem 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: #04070d;
+}
+
+.card-preview-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 @media (max-width: 720px) {
   .circuit-layout,
   .stego-layout {
