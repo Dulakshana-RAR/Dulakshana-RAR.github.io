@@ -1307,6 +1307,15 @@ a:hover {
   overflow-y: auto;
 }
 
+.btn-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 @media (max-width: 720px) {
   .circuit-layout,
   .stego-layout {
