@@ -216,5 +216,56 @@
     return `card.html#${params.toString()}`;
   }
 
-  window.CTFCard = { renderToDataUrl, download, buildCardUrl, getFilename };
+  const BLOCKED_TERMS = [
+    "fuck", "shit", "bitch", "asshole", "bastard", "dick", "cock", "pussy",
+    "cunt", "whore", "slut", "porn", "nsfw", "hentai", "xxx", "nude", "naked",
+    "sex", "boob", "penis", "vagina", "blowjob", "handjob", "dildo", "cum",
+    "nigger", "nigga", "faggot", "fag", "retard", "kike", "spic", "chink",
+    "wetback", "tranny", "nazi", "hitler", "isis", "terrorist", "rape",
+    "rapist", "molest", "pedophile", "pedo", "kill", "suicide", "kys"
+  ];
+
+  function normalizeForFilter(text) {
+    const leet = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s" };
+    return text
+      .toLowerCase()
+      .replace(/[013457@$]/g, (ch) => leet[ch] || ch)
+      .replace(/(.)\1{2,}/g, "$1$1");
+  }
+
+  function validatePlayerName(raw) {
+    const trimmed = String(raw || "").trim();
+    if (trimmed.length < 2 || trimmed.length > 40) {
+      return { ok: false, reason: "Name must be 2 to 40 characters." };
+    }
+    if (!/^[a-zA-Z0-9 ._-]+$/.test(trimmed) || !/[a-zA-Z0-9]{2,}/.test(trimmed.replace(/[ ._-]/g, ""))) {
+      return {
+        ok: false,
+        reason: "Use only letters, numbers, spaces, dots, underscores, or hyphens.",
+      };
+    }
+
+    const normalized = normalizeForFilter(trimmed);
+    const words = normalized.split(/[\s._-]+/).filter(Boolean);
+    const compact = normalized.replace(/[\s._-]+/g, "");
+
+    for (const term of BLOCKED_TERMS) {
+      if (words.includes(term) || compact.includes(term)) {
+        return {
+          ok: false,
+          reason: "Please choose an appropriate name or handle.",
+        };
+      }
+    }
+
+    return { ok: true, value: trimmed };
+  }
+
+  window.CTFCard = {
+    renderToDataUrl,
+    download,
+    buildCardUrl,
+    getFilename,
+    validatePlayerName,
+  };
 })();

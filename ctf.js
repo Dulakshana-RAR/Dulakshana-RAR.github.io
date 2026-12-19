@@ -57,6 +57,7 @@
   const playerStartBtn = document.getElementById("player-start-btn");
   const playerStatusSub = document.getElementById("player-status-sub");
   const playerStatusBadge = document.getElementById("player-status-badge");
+  const playerFeedback = document.getElementById("player-feedback");
 
   let playerName = "";
   let stage1Unlocked = false;
@@ -65,9 +66,23 @@
   if (playerForm) {
     playerForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const entered = playerInput.value.trim();
-      if (!entered) return;
-      playerName = entered;
+      const check = window.CTFCard
+        ? window.CTFCard.validatePlayerName(playerInput.value)
+        : { ok: true, value: playerInput.value.trim() };
+
+      if (!check.ok) {
+        if (playerFeedback) {
+          playerFeedback.textContent = check.reason;
+          playerFeedback.dataset.state = "error";
+        }
+        return;
+      }
+
+      if (playerFeedback) {
+        playerFeedback.textContent = "";
+        delete playerFeedback.dataset.state;
+      }
+      playerName = check.value;
       challengeStartMs = Date.now();
       playerInput.disabled = true;
       playerStartBtn.disabled = true;

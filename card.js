@@ -4,8 +4,10 @@
     ? window.location.hash.slice(1)
     : window.location.search;
   const params = new URLSearchParams(rawParams);
+  const rawName = params.get("name") || "Challenger";
+  const nameCheck = window.CTFCard.validatePlayerName(rawName);
   const stats = {
-    name: (params.get("name") || "Challenger").slice(0, 40),
+    name: nameCheck.ok ? nameCheck.value : "Challenger",
     moves: params.get("moves") || "3 moves",
     time: params.get("time") || "00:30",
     date: params.get("date") || new Date().toISOString().slice(0, 10),
