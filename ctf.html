@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <script>
+    try {
+      const stored = localStorage.getItem("color-scheme");
+      if (stored === "light" || stored === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = stored;
+      }
+    } catch (_) {}
+  </script>
+  <title>Operation: ImageCypher | Dulakshana Ranathunga CTF</title>
+  <meta name="description" content="Interactive 3-stage Capture the Flag puzzle inspired by Dulakshana Ranathunga's ImageCypher, D_KeyGen, and D_encrypter GitHub repositories.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script src="ctf.js" defer></script>
+</head>
+<body>
+  <div class="bg-depth" aria-hidden="true">
+    <div class="bg-depth-grid"></div>
+    <div class="bg-depth-orb orb-1"></div>
+    <div class="bg-depth-orb orb-2"></div>
+    <div class="bg-depth-ring ring-1"></div>
+    <div class="bg-depth-ring ring-2"></div>
+  </div>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>Dulakshana Ranathunga</span>
+      </a>
+
+      <nav aria-label="Primary" class="primary-nav">
+        <ul class="nav-list">
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html" class="nav-highlight">Back to Portfolio</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span class="visually-hidden label-to-dark">Switch to dark theme</span>
+        <span class="visually-hidden label-to-light">Switch to light theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="ctf-main">
+    <section class="section ctf-hero">
+      <div class="container">
+        <div class="ctf-top-bar">
+          <a href="index.html" class="btn btn-secondary">&larr; Back to Portfolio</a>
+          <span class="date-badge active-badge" id="ctf-progress-badge">Stage 1 / 3</span>
+        </div>
+
+        <p class="eyebrow"><span aria-hidden="true">&gt;_</span> Interactive Capture The Flag</p>
+        <h1 class="ctf-title">Operation: <span class="accent-text">ImageCypher</span></h1>
+        <p class="hero-summary">
+          A 3-stage brain puzzle inspired by my GitHub repositories
+          (<a href="https://github.com/Dulakshana-RAR/D_encrypter" target="_blank" rel="noopener noreferrer">D_encrypter</a>,
+          <a href="https://github.com/Dulakshana-RAR/D_KeyGen" target="_blank" rel="noopener noreferrer">D_KeyGen</a>, and
+          <a href="https://github.com/Dulakshana-RAR/ImageCypher" target="_blank" rel="noopener noreferrer">ImageCypher</a>).
+          Crack all three stages to capture the final flag.
+        </p>
+
+        <ol class="ctf-stepper" aria-label="Puzzle progress">
+          <li class="ctf-step is-active" id="step-ind-1">1. Cipher Recon</li>
+          <li class="ctf-step" id="step-ind-2">2. Binary Circuit</li>
+          <li class="ctf-step" id="step-ind-3">3. Pixel Steganography</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section ctf-stages">
+      <div class="container stack-list">
+        <!-- [STAGE_1_INTERCEPT] Base64 Payload: RF9FTkNSWVBURVI= | Clue: Matches Dulakshana-RAR's text encryption repo name -->
+
+        <!-- Stage 1 -->
+        <article class="info-card ctf-card" id="stage-1">
+          <div class="timeline-header">
+            <div>
+              <h2>Stage 1: Cipher Recon (D_encrypter)</h2>
+              <p class="org-name">Inspect the page source or decode the intercepted payload</p>
+            </div>
+            <span class="date-badge" id="stage-1-status">Active</span>
+          </div>
+          <p class="muted-copy">
+            An encoded Base64 token was left inside this page's HTML comments
+            (<code>&lt;!-- [STAGE_1_INTERCEPT] ... --&gt;</code>).
+            Find it in DevTools / View Source (or inspect the intercepted string below) and decode it to reveal the repo codename.
+          </p>
+          <div class="ctf-terminal">
+            <code>INTERCEPTED_B64 = "RF9FTkNSWVBURVI="</code>
+          </div>
+          <form id="stage-1-form" class="ctf-form">
+            <label for="stage-1-input" class="visually-hidden">Decoded Stage 1 codename</label>
+            <input type="text" id="stage-1-input" class="ctf-input" placeholder="Enter decoded codename..." autocomplete="off" required>
+            <button type="submit" class="btn btn-primary">Verify Codename</button>
+            <button type="button" class="btn btn-secondary" data-hint-target="hint-1">Hint</button>
+          </form>
+          <p id="hint-1" class="ctf-hint" hidden>
+            Hint: Base64 <code>RF9FTkNSWVBURVI=</code> decodes to the uppercase name of Dulakshana's C# text encrypter repository (<code>D_...</code>).
+          </p>
+          <p id="stage-1-feedback" class="ctf-feedback" aria-live="polite"></p>
+        </article>
+
+        <!-- Stage 2 -->
+        <article class="info-card ctf-card is-locked" id="stage-2">
+          <div class="timeline-header">
+            <div>
+              <h2>Stage 2: Binary Circuit Grid (D_KeyGen)</h2>
+              <p class="org-name">Align all 16 processor nodes to generate the decryption key</p>
+            </div>
+            <span class="date-badge" id="stage-2-status">Locked</span>
+          </div>
+          <p class="muted-copy">
+            Clicking any node flips it and its adjacent (up, down, left, right) neighbors.
+            Bring all 16 circuit nodes <strong>ONLINE</strong> to validate the <code>D_KeyGen</code> key.
+          </p>
+
+          <div class="circuit-layout">
+            <div class="circuit-grid" id="circuit-grid" role="group" aria-label="4 by 4 binary circuit puzzle"></div>
+            <div class="circuit-controls">
+              <p class="sub-label">Circuit Telemetry</p>
+              <p class="ctf-stat">Nodes Online: <strong id="nodes-online">0 / 16</strong></p>
+              <p class="ctf-stat">Moves: <strong id="circuit-moves">0</strong></p>
+              <div class="ctf-btn-row">
+                <button type="button" id="circuit-reset" class="btn btn-secondary" disabled>Reset Grid</button>
+                <button type="button" class="btn btn-secondary" data-hint-target="hint-2">Hint</button>
+              </div>
+              <p id="hint-2" class="ctf-hint" hidden>
+                Hint: From a fresh reset, this circuit is solvable in 3 clicks: Row 1 Col 1, Row 2 Col 3, and Row 4 Col 2.
+              </p>
+            </div>
+          </div>
+          <p id="stage-2-feedback" class="ctf-feedback" aria-live="polite"></p>
+        </article>
+
+        <!-- Stage 3 -->
+        <article class="info-card ctf-card is-locked" id="stage-3">
+          <div class="timeline-header">
+            <div>
+              <h2>Stage 3: Pixel Steganography (ImageCypher)</h2>
+              <p class="org-name">Extract the hidden binary message stored inside the color channels</p>
+            </div>
+            <span class="date-badge" id="stage-3-status">Locked</span>
+          </div>
+          <p class="muted-copy">
+            Just like <strong>ImageCypher</strong>, the secret flag is hidden inside the pixel color data below.
+            Enter the Stage 2 key and switch color channels to isolate the hidden layer.
+          </p>
+
+          <div class="stego-layout">
+            <div class="stego-canvas-wrap">
+              <canvas id="stego-canvas" width="260" height="110" aria-label="ImageCypher steganography puzzle canvas"></canvas>
+            </div>
+
+            <div class="stego-controls">
+              <div class="ctf-btn-row" role="group" aria-label="Color channel filter">
+                <button type="button" class="filter-btn channel-btn" data-channel="composite" aria-pressed="true" disabled>Composite</button>
+                <button type="button" class="filter-btn channel-btn" data-channel="red" aria-pressed="false" disabled>Red</button>
+                <button type="button" class="filter-btn channel-btn" data-channel="green" aria-pressed="false" disabled>Green</button>
+                <button type="button" class="filter-btn channel-btn" data-channel="blue-lsb" aria-pressed="false" disabled>Blue LSB</button>
+              </div>
+
+              <form id="stage-3-key-form" class="ctf-form">
+                <label for="stage-3-key" class="visually-hidden">Stage 2 decryption key</label>
+                <input type="text" id="stage-3-key" class="ctf-input" placeholder="Stage 2 Key (e.g. KEY-...)" autocomplete="off" disabled required>
+                <button type="submit" id="stage-3-decrypt-btn" class="btn btn-secondary" disabled>Apply Key</button>
+              </form>
+
+              <form id="stage-3-flag-form" class="ctf-form">
+                <label for="stage-3-flag" class="visually-hidden">Final flag</label>
+                <input type="text" id="stage-3-flag" class="ctf-input" placeholder="Enter FLAG{...}" autocomplete="off" disabled required>
+                <button type="submit" id="stage-3-submit-btn" class="btn btn-primary" disabled>Capture Flag</button>
+              </form>
+            </div>
+          </div>
+          <p id="stage-3-feedback" class="ctf-feedback" aria-live="polite"></p>
+        </article>
+
+        <!-- Victory Banner -->
+        <article class="info-card ctf-victory" id="ctf-victory" hidden>
+          <div class="timeline-header">
+            <div>
+              <h2>Flag Captured! System Unlocked</h2>
+              <p class="org-name">FLAG{D_RAR_CYPHER_2026}</p>
+            </div>
+            <span class="date-badge active-badge">Solved</span>
+          </div>
+          <p class="muted-copy">
+            Nice work! You cracked all 3 stages using source recon, binary circuit logic, and pixel steganography.
+            Explore the real C# repositories behind this challenge on GitHub:
+          </p>
+          <div class="hero-actions">
+            <a href="https://github.com/Dulakshana-RAR/ImageCypher" target="_blank" rel="noopener noreferrer" class="btn btn-primary">ImageCypher Repo</a>
+            <a href="https://github.com/Dulakshana-RAR/D_KeyGen" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">D_KeyGen Repo</a>
+            <a href="https://github.com/Dulakshana-RAR/D_encrypter" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">D_encrypter Repo</a>
+            <button type="button" id="ctf-play-again" class="btn btn-secondary">Play Again</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> D.rar</p>
+      <a href="index.html" class="btn btn-secondary">Back to Portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>
