@@ -13,7 +13,8 @@
     } catch (_) {}
   </script>
   <title>Operation: ImageCypher | Dulakshana Ranathunga CTF</title>
-  <meta name="description" content="Interactive 3-stage Capture the Flag puzzle where players warm up with a Binary Circuit Grid and then use Dulakshana Ranathunga's D_encrypter and ImageCypher GitHub repositories to capture the flag.">
+  <meta name="geo-telemetry" content="NTIuNDc5NywgNjIuMTg1Nw==">
+  <meta name="description" content="Interactive 4-stage Capture the Flag puzzle combining a Binary Circuit Grid, D_encrypter, ImageCypher, and Satellite OSINT.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -65,23 +66,24 @@
       <div class="container">
         <div class="ctf-top-bar">
           <a href="index.html" class="btn btn-secondary">&larr; Back to Portfolio</a>
-          <span class="date-badge active-badge" id="ctf-progress-badge">Stage 1 / 3</span>
+          <span class="date-badge active-badge" id="ctf-progress-badge">Stage 1 / 4</span>
         </div>
 
         <p class="eyebrow"><span aria-hidden="true">&gt;_</span> Interactive Capture The Flag</p>
         <h1 class="ctf-title">Operation: <span class="accent-text">ImageCypher</span></h1>
         <p class="hero-summary">
-          Start with the binary circuit icebreaker, then use my actual GitHub programs
+          Start with the binary circuit icebreaker, use my GitHub programs
           (<a href="https://github.com/Dulakshana-RAR/D_encrypter" target="_blank" rel="noopener noreferrer">D_encrypter</a>
           and
-          <a href="https://github.com/Dulakshana-RAR/ImageCypher" target="_blank" rel="noopener noreferrer">ImageCypher</a>)
-          to decode the payloads and capture the final flag.
+          <a href="https://github.com/Dulakshana-RAR/ImageCypher" target="_blank" rel="noopener noreferrer">ImageCypher</a>),
+          and finish with a satellite OSINT recon mission to claim your spot in the Hall of Fame.
         </p>
 
         <ol class="ctf-stepper" aria-label="Puzzle progress">
           <li class="ctf-step is-active" id="step-ind-1">1. Binary Circuit</li>
           <li class="ctf-step" id="step-ind-2">2. D_encrypter</li>
           <li class="ctf-step" id="step-ind-3">3. ImageCypher</li>
+          <li class="ctf-step" id="step-ind-4">4. Satellite OSINT</li>
         </ol>
       </div>
     </section>
@@ -184,7 +186,7 @@
               <form id="stage-3-flag-form" class="ctf-form">
                 <label for="stage-3-flag" class="visually-hidden">Final flag</label>
                 <input type="text" id="stage-3-flag" class="ctf-input" placeholder="Enter FLAG{...}" autocomplete="off" disabled required>
-                <button type="submit" id="stage-3-submit-btn" class="btn btn-primary" disabled>Capture Flag</button>
+                <button type="submit" id="stage-3-submit-btn" class="btn btn-primary" disabled>Verify Flag</button>
                 <button type="button" class="btn btn-secondary" data-hint-target="hint-3">Hint</button>
               </form>
               <p id="hint-3" class="ctf-hint" hidden>
@@ -193,6 +195,31 @@
             </div>
           </div>
           <p id="stage-3-feedback" class="ctf-feedback" aria-live="polite"></p>
+        </article>
+
+        <!-- Stage 4: Satellite OSINT -->
+        <article class="info-card ctf-card is-locked" id="stage-4">
+          <div class="timeline-header">
+            <div>
+              <h2>Stage 4: Satellite OSINT Recon</h2>
+              <p class="org-name">Trace the hidden coordinates and inspect the terrain from above</p>
+            </div>
+            <span class="date-badge" id="stage-4-status">Locked</span>
+          </div>
+          <p class="muted-copy">
+            A satellite coordinate ping was embedded inside this page's source.
+            Find it, decode it, inspect the location on Google Maps (Satellite view), and enter the <strong>shape</strong> visible from orbit.
+          </p>
+          <form id="stage-4-form" class="ctf-form">
+            <label for="stage-4-input" class="visually-hidden">Shape visible from satellite view</label>
+            <input type="text" id="stage-4-input" class="ctf-input" placeholder="What shape do you see from above?" autocomplete="off" disabled required>
+            <button type="submit" id="stage-4-submit-btn" class="btn btn-primary" disabled>Complete Mission</button>
+            <button type="button" class="btn btn-secondary" data-hint-target="hint-4">Hint</button>
+          </form>
+          <p id="hint-4" class="ctf-hint" hidden>
+            Inspect <code>&lt;head&gt;</code> in DevTools Elements / View Source for a <code>geo-telemetry</code> meta tag, decode its Base64 coordinates, and search them on Google Maps Satellite view.
+          </p>
+          <p id="stage-4-feedback" class="ctf-feedback" aria-live="polite"></p>
         </article>
 
         <!-- Victory Banner -->

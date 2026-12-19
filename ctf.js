@@ -3,6 +3,13 @@
     "39d1bfefece2a29f47cbf475374389c8997a46863b71000e69c507fe47ade661";
   const FINAL_FLAG_HASH =
     "8ef889cd6e82f77d03e9e95ab85ee2c7874cbc90dfa0aaf732c5fde685551abd";
+  const STAGE_4_HASHES = new Set([
+    "2b61a6a337055771afe0f03621f10897cfced6a0cf75172112017fa13909f08a",
+    "8b39ed188dbfe8dc4ae80567aea7e1f18d05845a2d6217492a57583316a194d6",
+    "cbed13784d6078df2fecac3925b4a1787f1d2da16d3ef166722637372f25163a",
+    "c5029947b5cc62982cccf7d5f3230edc791b872a6b33ec10e978e9c28590fa62",
+    "c4830c98308ea51eca596e4bfc96e951fbdbe8092db87abe4d8ed0337231a1a3",
+  ]);
   const LOCAL_WINNERS_KEY = "ctf_local_winners";
 
   async function sha256Hex(value) {
@@ -18,6 +25,7 @@
     document.getElementById("step-ind-1"),
     document.getElementById("step-ind-2"),
     document.getElementById("step-ind-3"),
+    document.getElementById("step-ind-4"),
   ];
 
   // Hint toggles
@@ -33,7 +41,7 @@
   function setStepState(activeStage) {
     if (progressBadge) {
       progressBadge.textContent =
-        activeStage > 3 ? "3 / 3 Solved" : `Stage ${activeStage} / 3`;
+        activeStage > 4 ? "4 / 4 Solved" : `Stage ${activeStage} / 4`;
     }
     stepIndicators.forEach((el, idx) => {
       if (!el) return;
@@ -235,32 +243,74 @@
     stage3Card.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
+  let capturedFlagText = "";
+
   if (flagForm) {
     flagForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const guess = flagInput.value.trim().toUpperCase();
       const digest = await sha256Hex(guess);
       if (digest === FINAL_FLAG_HASH) {
+        capturedFlagText = guess;
         stage3Status.textContent = "Solved";
         stage3Status.classList.add("active-badge");
-        stage3Feedback.textContent = "Flag captured!";
+        stage3Feedback.textContent =
+          "Flag verified! Stage 4 (Satellite OSINT) is now unlocked.";
         stage3Feedback.dataset.state = "success";
         flagInput.disabled = true;
         submitFlagBtn.disabled = true;
+        unlockStage4();
+      } else {
+        stage3Feedback.textContent =
+          "Incorrect flag. Decode ctf_payload.png using ImageCypher.";
+        stage3Feedback.dataset.state = "error";
+      }
+    });
+  }
+
+  // --- Stage 4: Satellite OSINT ---
+  const stage4Card = document.getElementById("stage-4");
+  const stage4Status = document.getElementById("stage-4-status");
+  const stage4Form = document.getElementById("stage-4-form");
+  const stage4Input = document.getElementById("stage-4-input");
+  const stage4SubmitBtn = document.getElementById("stage-4-submit-btn");
+  const stage4Feedback = document.getElementById("stage-4-feedback");
+
+  function unlockStage4() {
+    stage4Card.classList.remove("is-locked");
+    stage4Status.textContent = "Active";
+    stage4Input.disabled = false;
+    stage4SubmitBtn.disabled = false;
+    setStepState(4);
+    stage4Card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  if (stage4Form) {
+    stage4Form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const guess = stage4Input.value.trim().toUpperCase();
+      const digest = await sha256Hex(guess);
+      if (STAGE_4_HASHES.has(digest)) {
+        stage4Status.textContent = "Solved";
+        stage4Status.classList.add("active-badge");
+        stage4Feedback.textContent = "Target confirmed!";
+        stage4Feedback.dataset.state = "success";
+        stage4Input.disabled = true;
+        stage4SubmitBtn.disabled = true;
 
         const today = new Date().toISOString().slice(0, 10);
         const winnerName = playerName || "Anonymous";
         const moveText = `${moves} moves`;
 
-        if (victoryFlagDisplay) victoryFlagDisplay.textContent = guess;
+        if (victoryFlagDisplay) victoryFlagDisplay.textContent = capturedFlagText;
         if (victoryMessage) {
-          victoryMessage.textContent = `Well played, ${winnerName}! You aligned the binary circuit (${moveText}), decrypted the D_encrypter ciphertext, and extracted the hidden flag from ctf_payload.png.`;
+          victoryMessage.textContent = `Well played, ${winnerName}! You aligned the binary circuit (${moveText}), decrypted the D_encrypter ciphertext, extracted the ImageCypher flag, and pinpointed the satellite OSINT target.`;
         }
         if (claimWinnerLink) {
           const entryLine = `${winnerName} | ${today} | ${moveText}`;
           const title = encodeURIComponent(`CTF Winner: ${winnerName}`);
           const body = encodeURIComponent(
-            `I completed Operation: ImageCypher!\n\nLine for \`winners.txt\`:\n\`\`\`\n${entryLine}\n\`\`\``
+            `I completed Operation: ImageCypher (all 4 stages)!\n\nLine for \`winners.txt\`:\n\`\`\`\n${entryLine}\n\`\`\``
           );
           claimWinnerLink.href = `https://github.com/Dulakshana-RAR/Dulakshana-RAR.github.io/issues/new?title=${title}&body=${body}`;
         }
@@ -268,13 +318,13 @@
         saveLocalWinner({ name: winnerName, date: today, moves: moveText, local: true });
         await loadAndRenderWinners();
 
-        setStepState(4);
+        setStepState(5);
         victoryCard.hidden = false;
         victoryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } else {
-        stage3Feedback.textContent =
-          "Incorrect flag. Decode ctf_payload.png using ImageCypher.";
-        stage3Feedback.dataset.state = "error";
+        stage4Feedback.textContent =
+          "Not quite. Find the coordinates in the page source and check Google Maps Satellite view.";
+        stage4Feedback.dataset.state = "error";
       }
     });
   }
