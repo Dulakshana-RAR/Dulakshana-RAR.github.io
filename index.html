@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
   <script>
     try {
       const stored = localStorage.getItem("color-scheme");
@@ -13,10 +13,10 @@
     } catch (_) {}
   </script>
   <title>Dulakshana Ranathunga | Software Engineer Portfolio</title>
-  <meta name="description" content="Portfolio of Dulakshana Ranathunga — Software Engineer at DuranIT specializing in C#, VB, ASP, .NET, MS SQL, and full-stack development.">
+  <meta name="description" content="Portfolio of Dulakshana Ranathunga — Software Engineer at DuranIT specializing in C#, VB.NET, ASP.NET, MS SQL, Azure DevOps, and enterprise web applications.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -58,10 +58,10 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-content">
-          <p class="eyebrow">Software Engineer at DuranIT</p>
+          <p class="eyebrow"><span aria-hidden="true">&gt;_</span> Software Engineer @ DuranIT</p>
           <h1 id="hero-heading" tabindex="-1">Dulakshana <span class="accent-text">Ranathunga</span></h1>
           <p class="hero-summary">
-            Highly motivated graduate Software Engineer with experience in <strong>C#</strong>, <strong>VB</strong>, and <strong>ASP</strong> on the <strong>.NET</strong> framework. Eager to leverage strong problem-solving skills and passion for learning to contribute to new challenges in a fast-paced software engineering environment.
+            Graduate Software Engineer with hands-on experience in <strong>C#</strong>, <strong>VB.NET</strong>, and <strong>ASP.NET</strong> on the <strong>.NET</strong> framework. Currently building and maintaining enterprise web &amp; ordering platforms, leading Azure DevOps code reviews, auditing package security, and solving complex production challenges.
           </p>
           <ul class="hero-meta" role="list">
             <li><a href="mailto:dulakshana.rar@gmail.com">dulakshana.rar@gmail.com</a></li>
@@ -70,18 +70,20 @@
             <li><a href="https://github.com/Dulakshana-VI" target="_blank" rel="noopener noreferrer">github.com/Dulakshana-VI</a></li>
           </ul>
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <a href="#experience" class="btn btn-secondary">Work Experience</a>
+            <a href="#experience" class="btn btn-primary">Current Work &amp; Experience</a>
+            <a href="#projects" class="btn btn-secondary">View Projects</a>
           </div>
         </div>
         <div class="hero-avatar-wrap">
-          <img
-            src="https://avatars.githubusercontent.com/u/118519787?v=4"
-            alt="Dulakshana Ranathunga profile photo"
-            width="220"
-            height="220"
-            class="hero-avatar"
-          >
+          <div class="avatar-frame">
+            <img
+              src="assets/profile.jpg"
+              alt="Dulakshana Ranathunga portrait"
+              width="240"
+              height="240"
+              class="hero-avatar"
+            >
+          </div>
         </div>
       </div>
     </section>
@@ -90,16 +92,20 @@
       <div class="container">
         <h2 class="section-title">Work Experience</h2>
         <div class="timeline">
-          <article class="timeline-card">
+          <article class="timeline-card featured-card">
             <div class="timeline-header">
               <div>
                 <h3>Software Engineer</h3>
                 <p class="org-name">Duran IT</p>
               </div>
-              <span class="date-badge">01/2025 – Present</span>
+              <span class="date-badge active-badge">01/2025 – Present</span>
             </div>
             <ul class="detail-list">
-              <li>Web application development using C#, VB, ASP, and Cloud platforms.</li>
+              <li><strong>Enterprise Web &amp; Ordering Platforms:</strong> Developing and maintaining full-stack B2B ordering, job/order management, and administrative web applications using <strong>C#</strong>, <strong>VB.NET</strong>, <strong>ASP.NET</strong>, and Cloud platforms.</li>
+              <li><strong>Code Quality &amp; Pull Request Reviews:</strong> Conducting regular Azure DevOps pull request reviews across multi-repository solutions, verifying business logic, maintainability, and task compliance.</li>
+              <li><strong>Security &amp; Vulnerability Remediation:</strong> Auditing background jobs and enterprise solutions to identify and remediate package and dependency vulnerabilities.</li>
+              <li><strong>B2B Integrations &amp; Role-Based Features:</strong> Implementing supplier PunchOut integration workflows, role-based user hierarchy controls, and admin portal enhancements.</li>
+              <li><strong>Production Diagnostics &amp; Data Analysis:</strong> Investigating live system issues, inspecting relational database state in MS SQL, and delivering targeted, safe root-cause fixes.</li>
             </ul>
           </article>
 
@@ -112,9 +118,9 @@
               <span class="date-badge">10/2023 – 12/2024</span>
             </div>
             <ul class="detail-list">
-              <li>Developed Windows applications and server-side API services in C# .NET.</li>
-              <li>Contributed to Human Resource software and created/published services using MVVM architecture.</li>
-              <li>Managed relational databases in MS SQL and cloud servers.</li>
+              <li>Developed Windows desktop applications and server-side API services in <strong>C# .NET</strong>.</li>
+              <li>Contributed to Human Resource (HR) software and created/published services using <strong>MVVM</strong> architecture.</li>
+              <li>Managed relational databases in <strong>MS SQL</strong> and cloud-hosted servers.</li>
             </ul>
           </article>
         </div>
@@ -209,7 +215,7 @@
 
           <li class="project-card" data-lang="JS / Web">
             <div class="project-top">
-              <span class="lang-badge">JavaScript / Node.js</span>
+              <span class="lang-badge">JS / Node.js</span>
               <span class="project-year">01/2021 – 12/2023</span>
             </div>
             <h3 class="project-title">Automated WhatsApp Bot</h3>
@@ -328,10 +334,10 @@
             <h3>Languages &amp; Frameworks</h3>
             <ul class="skill-tags" role="list">
               <li>C#</li>
-              <li>VB</li>
-              <li>ASP</li>
-              <li>.NET</li>
-              <li>.NET Core</li>
+              <li>VB.NET</li>
+              <li>ASP.NET</li>
+              <li>.NET / .NET Core</li>
+              <li>Blazor</li>
               <li>Java</li>
               <li>Python</li>
               <li>JavaScript</li>
@@ -340,22 +346,28 @@
             </ul>
           </div>
           <div class="skill-group">
-            <h3>Databases, Tools &amp; Analytics</h3>
+            <h3>Databases, Cloud &amp; DevOps</h3>
             <ul class="skill-tags" role="list">
               <li>MS SQL</li>
               <li>MySQL</li>
-              <li>Data Analysing</li>
+              <li>Azure DevOps</li>
+              <li>Git &amp; PR Reviews</li>
+              <li>Cloud Platforms</li>
               <li>Networking (Basic)</li>
-              <li>Adobe Photoshop</li>
+              <li>Package Security Audits</li>
             </ul>
           </div>
           <div class="skill-group">
-            <h3>Core Strengths</h3>
+            <h3>Architecture &amp; Core Strengths</h3>
             <ul class="skill-tags" role="list">
+              <li>MVVM Architecture</li>
+              <li>B2B PunchOut Integrations</li>
+              <li>Production Debugging</li>
+              <li>Data Analysing</li>
               <li>Problem Solving</li>
               <li>Leadership</li>
               <li>Time Management</li>
-              <li>MVVM Architecture</li>
+              <li>Adobe Photoshop</li>
             </ul>
           </div>
         </div>
