@@ -313,10 +313,20 @@
             `I completed Operation: ImageCypher (all 4 stages)!\n\nLine for \`winners.txt\`:\n\`\`\`\n${entryLine}\n\`\`\``
           );
           claimWinnerLink.href = `https://github.com/Dulakshana-RAR/Dulakshana-RAR.github.io/issues/new?title=${title}&body=${body}`;
+          claimWinnerLink.addEventListener(
+            "click",
+            () => {
+              saveLocalWinner({
+                name: winnerName,
+                date: today,
+                moves: moveText,
+                local: true,
+              });
+              loadAndRenderWinners();
+            },
+            { once: true }
+          );
         }
-
-        saveLocalWinner({ name: winnerName, date: today, moves: moveText, local: true });
-        await loadAndRenderWinners();
 
         setStepState(5);
         victoryCard.hidden = false;
