@@ -55,12 +55,14 @@
   const playerForm = document.getElementById("player-form");
   const playerInput = document.getElementById("player-name-input");
   const playerStartBtn = document.getElementById("player-start-btn");
+  const quitGameBtn = document.getElementById("quit-game-btn");
   const playerStatusSub = document.getElementById("player-status-sub");
   const playerStatusBadge = document.getElementById("player-status-badge");
   const playerFeedback = document.getElementById("player-feedback");
 
   let playerName = "";
   let stage1Unlocked = false;
+  let stagesCleared = 0;
   let challengeStartMs = 0;
 
   if (playerForm) {
@@ -86,6 +88,7 @@
       challengeStartMs = Date.now();
       playerInput.disabled = true;
       playerStartBtn.disabled = true;
+      if (quitGameBtn) quitGameBtn.hidden = false;
       playerStatusSub.textContent = `Challenger: ${playerName}`;
       playerStatusBadge.textContent = "Playing";
       playerStatusBadge.classList.add("active-badge");
@@ -173,6 +176,7 @@
 
     if (gridState.every(Boolean)) {
       stage1Solved = true;
+      stagesCleared = Math.max(stagesCleared, 1);
       stage1Status.textContent = "Solved";
       stage1Status.classList.add("active-badge");
       if (resetBtn) resetBtn.disabled = true;
@@ -234,6 +238,7 @@
       const guess = stage2Input.value.trim().toUpperCase();
       const digest = await sha256Hex(guess);
       if (digest === STAGE_2_HASH) {
+        stagesCleared = Math.max(stagesCleared, 2);
         stage2Feedback.textContent =
           "Verified! Stage 3 (ImageCypher) is now unlocked.";
         stage2Feedback.dataset.state = "success";
@@ -286,6 +291,7 @@
       const digest = await sha256Hex(guess);
       if (digest === FINAL_FLAG_HASH) {
         capturedFlagText = guess;
+        stagesCleared = Math.max(stagesCleared, 3);
         stage3Status.textContent = "Solved";
         stage3Status.classList.add("active-badge");
         stage3Feedback.textContent =
@@ -310,9 +316,23 @@
   const stage4SubmitBtn = document.getElementById("stage-4-submit-btn");
   const stage4Feedback = document.getElementById("stage-4-feedback");
   const downloadCardBtn = document.getElementById("download-card-btn");
-  const viewShareCardLink = document.getElementById("view-share-card-link");
+  const openCardModalBtn = document.getElementById("open-card-modal-btn");
 
+  const thankyouDialog = document.getElementById("thankyou-dialog");
+  const closeCardDialogBtn = document.getElementById("close-card-dialog");
+  const dialogCardImg = document.getElementById("dialog-card-img");
+  const shareDareBtn = document.getElementById("share-dare-btn");
+  const shareWhatsapp = document.getElementById("share-whatsapp");
+  const shareGmail = document.getElementById("share-gmail");
+  const shareX = document.getElementById("share-x");
+  const copyDareBtn = document.getElementById("copy-dare-btn");
+  const dialogDownloadBtn = document.getElementById("dialog-download-btn");
+  const dialogShareFeedback = document.getElementById("dialog-share-feedback");
+
+  const GAME_URL = "https://dulakshana-rar.github.io/ctf.html";
   let lastCardStats = null;
+  let lastRenderedCard = null;
+  let lastDareText = "";
 
   function formatDuration(totalSec) {
     const mins = Math.floor(totalSec / 60);
@@ -320,11 +340,133 @@
     return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
   }
 
+  function buildCurrentStats() {
+    const today = new Date().toISOString().slice(0, 10);
+    const elapsedSec = challengeStartMs
+      ? Math.max(1, Math.round((Date.now() - challengeStartMs) / 1000))
+      : 0;
+    return {
+      name: playerName || "Challenger",
+      stagesCleared,
+      moves: `${moves} moves`,
+      time: formatDuration(elapsedSec),
+      date: today,
+    };
+  }
+
+  function openThankYouPopup(stats) {
+    if (!window.CTFCard || !thankyouDialog) return;
+    lastCardStats = stats;
+    lastRenderedCard = window.CTFCard.renderToDataUrl(stats);
+    if (dialogCardImg) {
+      dialogCardImg.src = lastRenderedCard.dataUrl;
+      dialogCardImg.alt = `Completion card for ${stats.name}`;
+    }
+
+    lastDareText = `I cleared ${stats.stagesCleared}/4 stages of Operation: Cipher Breach (${stats.moves}, ${stats.time})! I dare you to beat it: ${GAME_URL}`;
+    if (shareWhatsapp) {
+      shareWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(lastDareText)}`;
+    }
+    if (shareGmail) {
+      const subject = encodeURIComponent("Operation: Cipher Breach — Dare you to try!");
+      shareGmail.href = `https://mail.google.com/mail/?view=cm&su=${subject}&body=${encodeURIComponent(lastDareText)}`;
+    }
+    if (shareX) {
+      shareX.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(lastDareText)}`;
+    }
+    if (dialogShareFeedback) {
+      dialogShareFeedback.textContent = "";
+      delete dialogShareFeedback.dataset.state;
+    }
+
+    if (typeof thankyouDialog.showModal === "function") {
+      if (!thankyouDialog.open) thankyouDialog.showModal();
+    } else {
+      thankyouDialog.setAttribute("open", "");
+    }
+  }
+
+  if (quitGameBtn) {
+    quitGameBtn.addEventListener("click", () => {
+      openThankYouPopup(buildCurrentStats());
+    });
+  }
+
+  if (openCardModalBtn) {
+    openCardModalBtn.addEventListener("click", () => {
+      openThankYouPopup(lastCardStats || buildCurrentStats());
+    });
+  }
+
   if (downloadCardBtn) {
     downloadCardBtn.addEventListener("click", () => {
-      if (lastCardStats && window.CTFCard) {
-        window.CTFCard.download(lastCardStats);
+      if (window.CTFCard) {
+        window.CTFCard.download(lastCardStats || buildCurrentStats());
       }
+    });
+  }
+
+  if (dialogDownloadBtn) {
+    dialogDownloadBtn.addEventListener("click", () => {
+      if (window.CTFCard) {
+        window.CTFCard.download(lastCardStats || buildCurrentStats());
+      }
+    });
+  }
+
+  if (copyDareBtn) {
+    copyDareBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(lastDareText);
+        if (dialogShareFeedback) {
+          dialogShareFeedback.textContent = "Dare message copied to clipboard!";
+          dialogShareFeedback.dataset.state = "success";
+        }
+      } catch (_) {}
+    });
+  }
+
+  if (shareDareBtn) {
+    shareDareBtn.addEventListener("click", async () => {
+      if (navigator.share && lastRenderedCard) {
+        try {
+          const blob = await new Promise((resolve) =>
+            lastRenderedCard.canvas.toBlob(resolve, "image/png")
+          );
+          const shareData = {
+            title: "Operation: Cipher Breach — CTF Challenge",
+            text: lastDareText,
+            url: GAME_URL,
+          };
+          if (blob) {
+            const file = new File([blob], lastRenderedCard.filename, {
+              type: "image/png",
+            });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              shareData.files = [file];
+            }
+          }
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(lastDareText);
+        if (dialogShareFeedback) {
+          dialogShareFeedback.textContent =
+            "Dare text copied! Use WhatsApp, Gmail, or X buttons to share.";
+          dialogShareFeedback.dataset.state = "success";
+        }
+      } catch (_) {}
+    });
+  }
+
+  if (closeCardDialogBtn && thankyouDialog) {
+    closeCardDialogBtn.addEventListener("click", () => thankyouDialog.close());
+    thankyouDialog.addEventListener("click", (e) => {
+      if (e.target === thankyouDialog) thankyouDialog.close();
     });
   }
 
@@ -343,6 +485,7 @@
       const guess = stage4Input.value.trim().toUpperCase();
       const digest = await sha256Hex(guess);
       if (STAGE_4_HASHES.has(digest)) {
+        stagesCleared = 4;
         stage4Status.textContent = "Solved";
         stage4Status.classList.add("active-badge");
         stage4Feedback.textContent = "Target confirmed!";
@@ -350,33 +493,16 @@
         stage4Input.disabled = true;
         stage4SubmitBtn.disabled = true;
 
-        const today = new Date().toISOString().slice(0, 10);
-        const winnerName = playerName || "Anonymous";
-        const moveText = `${moves} moves`;
-        const elapsedSec = challengeStartMs
-          ? Math.max(1, Math.round((Date.now() - challengeStartMs) / 1000))
-          : 0;
-
-        lastCardStats = {
-          name: winnerName,
-          moves: moveText,
-          time: formatDuration(elapsedSec),
-          date: today,
-        };
-        if (window.CTFCard) {
-          window.CTFCard.download(lastCardStats);
-          const cardUrl = window.CTFCard.buildCardUrl(lastCardStats);
-          if (viewShareCardLink) viewShareCardLink.href = cardUrl;
-          window.open(cardUrl, "_blank", "noopener");
-        }
+        const stats = buildCurrentStats();
+        lastCardStats = stats;
 
         if (victoryFlagDisplay) victoryFlagDisplay.textContent = capturedFlagText;
         if (victoryMessage) {
-          victoryMessage.textContent = `Well played, ${winnerName}! You aligned the binary circuit (${moveText}), decrypted the D_encrypter ciphertext, extracted the ImageCypher flag, and pinpointed the satellite OSINT target.`;
+          victoryMessage.textContent = `Well played, ${stats.name}! You aligned the binary circuit (${stats.moves}), decrypted the D_encrypter ciphertext, extracted the ImageCypher flag, and pinpointed the final OSINT target.`;
         }
         if (claimWinnerLink) {
-          const entryLine = `${winnerName} | ${today} | ${moveText}`;
-          const title = encodeURIComponent(`CTF Winner: ${winnerName}`);
+          const entryLine = `${stats.name} | ${stats.date} | ${stats.moves}`;
+          const title = encodeURIComponent(`CTF Winner: ${stats.name}`);
           const body = encodeURIComponent(
             `I completed Operation: Cipher Breach (all 4 stages)!\n\nLine for \`winners.txt\`:\n\`\`\`\n${entryLine}\n\`\`\``
           );
@@ -385,9 +511,9 @@
             "click",
             () => {
               saveLocalWinner({
-                name: winnerName,
-                date: today,
-                moves: moveText,
+                name: stats.name,
+                date: stats.date,
+                moves: stats.moves,
                 local: true,
               });
               loadAndRenderWinners();
@@ -398,7 +524,7 @@
 
         setStepState(5);
         victoryCard.hidden = false;
-        victoryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        openThankYouPopup(stats);
       } else {
         stage4Feedback.textContent =
           "Not quite. Keep exploring the signal and terrain.";

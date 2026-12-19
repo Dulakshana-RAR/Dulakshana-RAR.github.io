@@ -31,7 +31,16 @@
     "11111110111010000111000110100",
   ];
 
+  const ALL_SKILLS = [
+    "Logic & Circuit Solving",
+    "AES-256 Cryptography",
+    "Image Steganography",
+    "Source Recon & OSINT",
+  ];
+
   function createCanvas(stats) {
+    const cleared =
+      typeof stats.stagesCleared === "number" ? stats.stagesCleared : 4;
     const w = 840;
     const h = 460;
     const c = document.createElement("canvas");
@@ -70,7 +79,13 @@
 
     ctx.fillStyle = "#38bdf8";
     ctx.font = "600 14px 'JetBrains Mono', Consolas, monospace";
-    ctx.fillText(">_ OPERATION: CIPHER BREACH // MISSION COMPLETE", 48, 64);
+    ctx.fillText(
+      cleared >= 4
+        ? ">_ OPERATION: CIPHER BREACH // MISSION COMPLETE"
+        : ">_ OPERATION: CIPHER BREACH // CHALLENGER CARD",
+      48,
+      64
+    );
 
     ctx.fillStyle = "#e6f1ff";
     ctx.font = "700 32px Inter, 'Segoe UI', sans-serif";
@@ -79,14 +94,16 @@
     ctx.fillStyle = "#8fa8c8";
     ctx.font = "400 16px Inter, 'Segoe UI', sans-serif";
     ctx.fillText(
-      "You cracked all 4 stages of the CTF challenge.",
+      cleared >= 4
+        ? "You cracked all 4 stages of the CTF challenge."
+        : `You cleared ${cleared} of 4 stages in the CTF challenge.`,
       48,
       146,
       w - 96
     );
 
     const statItems = [
-      { label: "STAGES CLEARED", value: "4 / 4" },
+      { label: "STAGES CLEARED", value: `${cleared} / 4` },
       { label: "CIRCUIT MOVES", value: String(stats.moves) },
       { label: "TIME", value: stats.time },
       { label: "DATE", value: stats.date },
@@ -116,12 +133,8 @@
     ctx.font = "600 13px 'JetBrains Mono', Consolas, monospace";
     ctx.fillText("SKILLS DEMONSTRATED", 48, 296);
 
-    const skills = [
-      "Logic & Circuit Solving",
-      "AES-256 Cryptography",
-      "Image Steganography",
-      "Source Recon & OSINT",
-    ];
+    const skills =
+      cleared > 0 ? ALL_SKILLS.slice(0, cleared) : ["CTF Explorer"];
     let sx = 48;
     let sy = 316;
     ctx.font = "500 14px Inter, 'Segoe UI', sans-serif";
@@ -206,24 +219,25 @@
     link.remove();
   }
 
-  function buildCardUrl(stats) {
-    const params = new URLSearchParams({
-      name: stats.name,
-      moves: stats.moves,
-      time: stats.time,
-      date: stats.date,
-    });
-    return `card.html#${params.toString()}`;
-  }
+  const BLOCKED_HASHES = new Set([
+    "e6774d4a", "a856eb33", "91b887d3", "92a4ff90", "81602170", "6537d094",
+    "d7337605", "d95c3b1f", "7c9ae63f", "b99bf986", "6cd5e87b", "91e43548",
+    "a66d6ad5", "84f60e52", "cca4340f", "a01b13e7", "06ca5a98", "d22719e7",
+    "ba947f33", "54882378", "98bd2385", "7db12728", "e90a4473", "8519f92b",
+    "ed561f98", "a4705559", "d9eb56dd", "955b3ec5", "b1f8089d", "948002a1",
+    "dc08ae09", "1414e96a", "f6a4b84e", "36c9c3b0", "883eef41", "b90aa4f5",
+    "312d9805", "a38c0fc5", "adf89f41", "7e8dde33", "e00925c8", "eb4fbc6d",
+    "177c8489", "b312c8d3", "c50f4599", "23d82baf", "6a1ec5ee",
+  ]);
 
-  const BLOCKED_TERMS = [
-    "fuck", "shit", "bitch", "asshole", "bastard", "dick", "cock", "pussy",
-    "cunt", "whore", "slut", "porn", "nsfw", "hentai", "xxx", "nude", "naked",
-    "sex", "boob", "penis", "vagina", "blowjob", "handjob", "dildo", "cum",
-    "nigger", "nigga", "faggot", "fag", "retard", "kike", "spic", "chink",
-    "wetback", "tranny", "nazi", "hitler", "isis", "terrorist", "rape",
-    "rapist", "molest", "pedophile", "pedo", "kill", "suicide", "kys"
-  ];
+  function fnv1a(str) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return (h >>> 0).toString(16).padStart(8, "0");
+  }
 
   function normalizeForFilter(text, collapseRepeats) {
     const leet = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s" };
@@ -253,13 +267,11 @@
     for (const variant of variants) {
       const words = variant.split(/[\s._-]+/).filter(Boolean);
       const compact = variant.replace(/[\s._-]+/g, "");
-      for (const term of BLOCKED_TERMS) {
-        if (words.includes(term) || compact.includes(term)) {
-          return {
-            ok: false,
-            reason: "Please choose an appropriate name or handle.",
-          };
-        }
+      if (words.some((w) => BLOCKED_HASHES.has(fnv1a(w))) || BLOCKED_HASHES.has(fnv1a(compact))) {
+        return {
+          ok: false,
+          reason: "Please choose an appropriate name or handle.",
+        };
       }
     }
 
@@ -269,7 +281,6 @@
   window.CTFCard = {
     renderToDataUrl,
     download,
-    buildCardUrl,
     getFilename,
     validatePlayerName,
   };

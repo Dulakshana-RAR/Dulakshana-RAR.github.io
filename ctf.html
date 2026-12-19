@@ -103,6 +103,7 @@
             <label for="player-name-input" class="visually-hidden">Player name or handle</label>
             <input type="text" id="player-name-input" class="ctf-input" placeholder="Your name or GitHub handle..." maxlength="40" autocomplete="name" required>
             <button type="submit" id="player-start-btn" class="btn btn-primary">Start Challenge</button>
+            <button type="button" id="quit-game-btn" class="btn btn-secondary" hidden>Quit &amp; View Card</button>
           </form>
           <p id="player-feedback" class="ctf-feedback" aria-live="polite"></p>
         </article>
@@ -240,7 +241,7 @@
           </p>
           <div class="hero-actions">
             <a href="https://github.com/Dulakshana-RAR/Dulakshana-RAR.github.io/issues/new" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="claim-winner-link">Submit Name to Official Winners</a>
-            <a href="card.html" target="_blank" rel="noopener noreferrer" id="view-share-card-link" class="btn btn-secondary">Open &amp; Share Card</a>
+            <button type="button" id="open-card-modal-btn" class="btn btn-secondary">View &amp; Share Card</button>
             <button type="button" id="download-card-btn" class="btn btn-secondary">Download Thank You Card</button>
             <a href="https://github.com/Dulakshana-RAR/ImageCypher" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">ImageCypher Repo</a>
             <a href="https://github.com/Dulakshana-RAR/D_encrypter" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">D_encrypter Repo</a>
@@ -264,6 +265,30 @@
       </div>
     </section>
   </main>
+
+  <dialog id="thankyou-dialog" class="ctf-dialog" closedby="any" aria-labelledby="dialog-card-title">
+    <div class="ctf-dialog-inner">
+      <div class="timeline-header">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true">&gt;_</span> Completion Card</p>
+          <h2 id="dialog-card-title">Share &amp; Dare Your Friends</h2>
+        </div>
+        <button type="button" id="close-card-dialog" class="btn btn-secondary" aria-label="Close popup">Close</button>
+      </div>
+      <div class="card-preview-wrap">
+        <img id="dialog-card-img" src="" alt="Your Operation: Cipher Breach completion card" width="840" height="460" class="card-preview-img">
+      </div>
+      <div class="hero-actions">
+        <button type="button" id="share-dare-btn" class="btn btn-primary">Share &amp; Dare Your Friends</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" id="share-whatsapp" class="btn btn-secondary">WhatsApp</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" id="share-gmail" class="btn btn-secondary">Gmail</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" id="share-x" class="btn btn-secondary">X / Twitter</a>
+        <button type="button" id="copy-dare-btn" class="btn btn-secondary">Copy Dare Text</button>
+        <button type="button" id="dialog-download-btn" class="btn btn-secondary">Download PNG</button>
+      </div>
+      <p id="dialog-share-feedback" class="ctf-feedback" aria-live="polite"></p>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container footer-inner">
